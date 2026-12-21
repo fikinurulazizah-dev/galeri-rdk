@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Subdivisi Dokumentasi RDK UGM 1448 H</title>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{--hitam:#08060a;--merah:#8e1425;--emas:#d6b466;--ungu:#3b1b5a;--putih:#f3ede3}
 *{box-sizing:border-box}
 body{margin:0;background:var(--hitam);color:var(--putih);font:16px/1.6 Manrope,sans-serif}
 a{color:inherit;text-decoration:none}
-h1,h2,h3{font-family:Cinzel,serif;color:var(--emas);line-height:1.15}
+h1,h2,h3{font-family:'Cinzel Decorative',serif;color:var(--emas);line-height:1.15}
 nav{position:sticky;top:0;z-index:2;display:flex;gap:22px;flex-wrap:wrap;padding:16px 5vw;background:#08060aee;border-bottom:1px solid #d6b46655}
 nav b{margin-right:auto;color:var(--emas)}
 .hero{text-align:center;padding:90px 5vw;background:radial-gradient(ellipse at 20% 20%,var(--merah),transparent 55%),radial-gradient(ellipse at 80% 70%,var(--ungu),transparent 60%)}
@@ -19,7 +19,7 @@ input,select,button,.tombol{font:inherit;color:var(--putih);background:#17111c;b
 button,.tombol{cursor:pointer}
 input{width:100%}
 .kisi{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px}
-.album{display:flex;align-items:flex-end;justify-content:center;text-align:center;min-height:230px;padding:20px;border:1px solid var(--emas);border-radius:120px 120px 12px 12px;background:linear-gradient(var(--ungu),var(--merah) 60%,#14060a);font:600 1.35rem/1.2 Cinzel,serif}
+.album{display:flex;align-items:flex-end;justify-content:center;text-align:center;min-height:230px;padding:20px;border:1px solid var(--emas);border-radius:120px 120px 12px 12px;background:linear-gradient(var(--ungu),var(--merah) 60%,#14060a);font:600 1.35rem/1.2 'Cinzel Decorative',serif}
 .album:hover,:focus-visible{outline:2px solid var(--emas);outline-offset:3px}
 .foto{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:10px;cursor:pointer;background:#17111c}
 dialog{background:#110c15;color:var(--putih);border:1px solid var(--emas);border-radius:14px;max-width:94vw}
@@ -42,9 +42,38 @@ button,.tombol,input,select{box-shadow:0 0 12px #ffd36a77}
 .garis{width:2px;height:54px;margin:14px auto;background:var(--emas);box-shadow:0 0 8px 2px var(--emas),0 0 24px 6px var(--merah);animation:denyut 2s infinite alternate}
 @keyframes denyut{to{opacity:.45}}
 .orang{display:flex;align-items:center;gap:16px;width:min(360px,100%);padding:16px;border:1px solid var(--emas);border-radius:18px;background:linear-gradient(135deg,#2b0a52,#56061a)}
-.orang .muka{flex:none;width:92px;height:112px;border-radius:50px 50px 10px 10px;border:1px solid var(--emas);background:#12081c center/cover;display:grid;place-items:center;font:700 2rem Cinzel,serif;color:var(--emas)}
+.orang .muka{flex:none;width:92px;height:112px;border-radius:50px 50px 10px 10px;border:1px solid var(--emas);background:#12081c center/cover;display:grid;place-items:center;font:700 2rem 'Cinzel Decorative',serif;color:var(--emas)}
 .orang b,.orang small{display:block}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+:root{--merah:#800f2f;--ungu:#b56cff;--emas:#ffdc8a}
+h1,h2,h3,nav b,.album{font-family:'Cinzel Decorative',serif}
+h1,h2{color:#fff0cc;text-shadow:0 0 6px #fff3,0 0 18px var(--emas),0 0 42px var(--ungu),0 0 80px var(--merah)}
+body{background:radial-gradient(ellipse at 10% 30%,#800f2faa,transparent 45%),radial-gradient(ellipse at 90% 65%,#b56cff55,transparent 45%),var(--hitam) fixed}
+body::before{content:"DOKUMENTASI DOKUMENTASI DOKUMENTASI DOKUMENTASI";position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;font:900 22vw/1.05 'Cinzel Decorative',serif;color:#ffdc8a0b;word-break:break-all}
+.hero{position:relative;isolation:isolate;overflow:hidden;background-image:radial-gradient(circle at 50% 50%,#b56cff66,transparent 32%),radial-gradient(circle at 15% 80%,#800f2f,transparent 50%),radial-gradient(circle at 85% 15%,#800f2f,transparent 50%)}
+.hero::before,.hero::after{content:"";position:absolute;z-index:-1;bottom:-40px;width:min(34vw,360px);height:75%;border:2px solid var(--emas);border-radius:999px 999px 0 0;box-shadow:0 0 14px var(--emas),inset 0 0 40px var(--ungu),0 0 0 14px #ffdc8a22}
+.hero::before{left:4vw}.hero::after{right:4vw}
+.album{background:linear-gradient(#b56cffaa,#800f2f 60%,#14040a);box-shadow:0 0 14px var(--emas),0 0 45px #b56cffaa,inset 0 0 24px #ffdc8a55}
+.orang{background:linear-gradient(135deg,#43186b,#800f2f)}
+.bintang{position:fixed;z-index:-1;color:#fff0cc;text-shadow:0 0 8px var(--emas),0 0 18px var(--ungu);animation:kelip 2.5s ease-in-out infinite alternate;pointer-events:none}
+@keyframes kelip{from{opacity:.15;transform:scale(.6)}to{opacity:1;transform:scale(1.2)}}
+
+:root{--emas:#ffcc33;--putih:#fff6dc}
+body,input,select,button,.tombol{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:1.15rem}
+nav{justify-content:center;align-items:center;gap:8px;padding:12px 3vw}
+nav b{flex-basis:100%;margin:0;text-align:center;color:var(--emas);font-size:clamp(1rem,3vw,1.5rem)}
+nav a{padding:3px 14px;border:1px solid #ffcc3366;border-radius:99px;font-weight:700;font-size:clamp(.95rem,2.6vw,1.15rem)}
+nav a:hover{background:var(--emas);color:#2b0610;box-shadow:0 0 18px var(--emas)}
+main{width:100%;max-width:1200px;margin:auto;text-align:center}
+main h2{font-size:clamp(1.6rem,5vw,2.8rem)}
+input{max-width:620px;text-align:center}
+.kisi{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(12px,2vw,22px)}
+.kisi>*{flex:0 1 clamp(145px,28vw,250px)}
+.album{min-height:clamp(200px,26vw,290px);font-size:clamp(1rem,2.4vw,1.3rem);overflow-wrap:anywhere}
+.tingkat{max-width:800px;margin:auto}
+.orang{text-align:left}
+.hero button{background:linear-gradient(#ffe27a,#e8a511);color:#2b0610;font-weight:700}
 </style>
 </head>
 <body>
@@ -116,6 +145,7 @@ function rute(){
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);
   if(!matchMedia('(prefers-reduced-motion:reduce)').matches)e.target.animate([{opacity:0,transform:'translateY(40px) scale(.94)'},{opacity:1,transform:'none'}],{duration:750,easing:'ease-out'})}));
 new MutationObserver(()=>isi.querySelectorAll('h2,h3,.orang,.album,.foto,.garis').forEach(x=>{if(!x.dataset.a){x.dataset.a=1;io.observe(x)}})).observe(isi,{childList:true,subtree:true});
+for(let i=0;i<30;i++)document.body.append(el('span',{className:'bintang',textContent:'✦',ariaHidden:'true',style:`left:${Math.random()*97}vw;top:${Math.random()*95}vh;font-size:${8+Math.random()*16}px;animation-delay:${-Math.random()*5}s`}));
 onhashchange=rute;rute();
 </script>
 </body>
