@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dokumentasi RDK UGM 1448 H</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--hitam:#08060a;--merah:#8e1425;--emas:#d6b466;--ungu:#3b1b5a;--putih:#f3ede3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--hitam);color:var(--putih);font:16px/1.6 Manrope,sans-serif}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;color:var(--emas);line-height:1.15}
+nav{position:sticky;top:0;z-index:2;display:flex;gap:22px;flex-wrap:wrap;padding:16px 5vw;background:#08060aee;border-bottom:1px solid #d6b46655}
+nav b{margin-right:auto;color:var(--emas)}
+.hero{text-align:center;padding:90px 5vw;background:radial-gradient(ellipse at 20% 20%,var(--merah),transparent 55%),radial-gradient(ellipse at 80% 70%,var(--ungu),transparent 60%)}
+.hero h1{font-size:clamp(2.6rem,8vw,6rem);margin:0 0 12px}
+main{padding:24px 5vw 60px;min-height:60vh}
+input,select,button,.tombol{font:inherit;color:var(--putih);background:#17111c;border:1px solid #d6b46688;border-radius:99px;padding:10px 20px}
+button,.tombol{cursor:pointer}
+input{width:100%}
+.kisi{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px}
+.album{display:flex;align-items:flex-end;justify-content:center;text-align:center;min-height:230px;padding:20px;border:1px solid var(--emas);border-radius:120px 120px 12px 12px;background:linear-gradient(var(--ungu),var(--merah) 60%,#14060a);font:600 1.35rem/1.2 'Cormorant Garamond',serif}
+.album:hover,:focus-visible{outline:2px solid var(--emas);outline-offset:3px}
+.foto{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:10px;cursor:pointer;background:#17111c}
+dialog{background:#110c15;color:var(--putih);border:1px solid var(--emas);border-radius:14px;max-width:94vw}
+dialog::backdrop{background:#000d}
+dialog img{display:block;max-width:100%;max-height:72vh;margin:0 auto 12px}
+</style>
+</head>
+<body>
+<nav><b>RDK UGM 1448 H</b><a href="#beranda">Beranda</a><a href="#subevent">Sub Event</a><a href="#harian">Harian</a><a href="#prerdk">Pre RDK</a><a href="#fotografer">Fotografer</a><a href="#tentang">Tentang Subdivisi</a></nav>
+<div id="hero" class="hero"><h1>Ramadhan di Kampus UGM</h1><p>Arsip dokumentasi resmi 1448 H</p></div>
+<main id="isi"></main>
+<dialog id="lihat"><img alt="" referrerpolicy="no-referrer"><button id="kiri">Sebelumnya</button> <button id="kanan">Berikutnya</button> <a class="tombol" id="unduh" target="_blank" rel="noopener">Unduh</a> <button onclick="lihat.close()">Tutup</button></dialog>
+<script src="data.js"></script>
+<script>
+const isi=document.getElementById('isi'),lihat=document.getElementById('lihat');
+const el=(t,p={},...anak)=>{const e=Object.assign(document.createElement(t),p);e.append(...anak);return e};
+const hari=[...Array(30)].map((_,i)=>String(i+1).padStart(2,'0'));
+const ALBUM=[...SUB.map(n=>({n,p:'Sub Event/'+n,g:'subevent'})),...PRE.map(n=>({n,p:'Pre RDK/'+n,g:'prerdk'})),
+  ...hari.flatMap(h=>HARIAN.map(a=>({n:`Hari ${+h}: ${a}`,p:`Harian/Hari ${h}/${a}`,g:'harian',h})))];
+const kartu=a=>el('a',{className:'album',href:'#album='+encodeURIComponent(a.p),textContent:a.n});
+const kisi=x=>el('div',{className:'kisi'},...x);
+
+function beranda(){
+  const cari=el('input',{placeholder:'Cari album, misal: hari 12 tarawih',ariaLabel:'Cari album'}),hasil=kisi(ALBUM.slice(0,8).map(kartu));
+  cari.oninput=()=>{
+    const kata=cari.value.toLowerCase().split(/\s+/).filter(Boolean);
+    const cocok=ALBUM.filter(a=>kata.every(k=>/^\d+$/.test(k)?+a.h===+k:a.n.toLowerCase().includes(k)));
+    hasil.replaceChildren(...(kata.length?cocok:ALBUM.slice(0,8)).map(kartu));
+    if(!cocok.length)hasil.append('Album tidak ditemukan.');
+  };
+  isi.replaceChildren(el('p',{},cari),hasil);
+}
+function harian(){
+  const pilih=el('select',{ariaLabel:'Pilih hari'},...hari.map(h=>new Option('Hari ke-'+ +h,h))),hasil=el('div');
+  pilih.onchange=()=>hasil.replaceChildren(kisi(ALBUM.filter(a=>a.h===pilih.value).map(kartu)));
+  isi.replaceChildren(el('h2',{textContent:'Dokumentasi Harian'}),el('p',{},pilih),hasil);pilih.onchange();
+}
+async function album(path){
+  const status=el('p',{textContent:'Memuat foto…'}),grid=kisi([]),lagi=el('button',{textContent:'Muat lagi',hidden:true});
+  isi.replaceChildren(el('h2',{textContent:path.split('/').slice(1).join(', ')}),status,grid,el('p',{},lagi));
+  try{
+    const r=await fetch('/api/foto?path='+encodeURIComponent(path));
+    if(!r.ok)throw 0;
+    const foto=await r.json();let n=0,i=0;
+    status.textContent=foto.length?foto.length+' foto':'Foto album ini belum diunggah.';
+    const url=(f,w)=>`https://drive.google.com/thumbnail?id=${f.id}&sz=w${w}`;
+    const buka=k=>{i=(k+foto.length)%foto.length;lihat.querySelector('img').src=url(foto[i],1600);
+      document.getElementById('unduh').href='https://drive.google.com/uc?export=download&id='+foto[i].id;if(!lihat.open)lihat.showModal()};
+    document.getElementById('kiri').onclick=()=>buka(i-1);document.getElementById('kanan').onclick=()=>buka(i+1);
+    lagi.onclick=()=>{foto.slice(n,n+48).forEach((f,j)=>{const k=n+j;grid.append(el('img',{className:'foto',src:url(f,500),alt:f.name,loading:'lazy',referrerPolicy:'no-referrer',tabIndex:0,onclick:()=>buka(k),onkeydown:e=>e.key==='Enter'&&buka(k)}))});n+=48;lagi.hidden=n>=foto.length};
+    lagi.onclick();
+  }catch{status.textContent='Foto gagal dimuat. Coba muat ulang halaman.'}
+}
+function orang(){
+  isi.replaceChildren(el('h2',{textContent:'Fotografer RDK 1448 H'}),kisi(FOTOGRAFER.map(f=>el('div',{className:'album',style:f.foto?`background:linear-gradient(#0000 40%,#000d),url("${f.foto}") center/cover`:''},
+    el('div',{},f.nama,el('br'),el('small',{textContent:f.peran+' '}),el('a',{href:'https://instagram.com/'+f.ig,textContent:'@'+f.ig}))))));
+}
+function tentang(){
+  isi.replaceChildren(el('h2',{textContent:'Subdivisi Dokumentasi'}),...Object.entries(TIM).flatMap(([j,n])=>[el('h3',{textContent:j}),el('p',{textContent:n.join(', ')})]));
+}
+function rute(){
+  const h=location.hash.slice(1)||'beranda';lihat.close();
+  document.getElementById('hero').hidden=h!=='beranda';
+  if(h.startsWith('album='))album(decodeURIComponent(h.slice(6)));
+  else if(h==='subevent'||h==='prerdk')isi.replaceChildren(el('h2',{textContent:h==='prerdk'?'Pre RDK':'Sub Event'}),kisi(ALBUM.filter(a=>a.g===h).map(kartu)));
+  else ({harian,fotografer:orang,tentang}[h]||beranda)();
+  scrollTo(0,0);
+}
+onhashchange=rute;rute();
+</script>
+</body>
+</html>
