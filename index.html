@@ -59,13 +59,38 @@ h1{font-size:clamp(2.2rem,7vw,5.6rem);line-height:1.05}
 .geser a{flex:0 0 150px;height:210px;display:flex;align-items:flex-end;padding:12px;border-radius:8px;border:1px solid #fff5;background:linear-gradient(transparent,#000c),linear-gradient(150deg,var(--w),#160b26)}
 .geser a:first-child{flex-basis:180px;border-color:var(--emas)}
 .panah{border-radius:50%;width:46px;height:46px;padding:0;margin-right:8px}
+
+nav{margin:10px 12px 0;top:10px;border:1px solid #a575dc88;border-radius:32px;gap:8px;background:linear-gradient(100deg,#2d124de8,#4a1d7ae8,#2d124de8);box-shadow:0 8px 34px #6b2d9899}
+nav b{font-size:clamp(.95rem,2.4vw,1.35rem);background:linear-gradient(90deg,#ffd200,#fff3c4,#a575dc,#ffd200) 0/300%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;animation:alir 14s linear infinite}
+@keyframes alir{to{background-position:300%}}
+nav a{font-size:1rem;padding:4px 16px;border:1px solid #a575dc66;border-radius:99px;background:#6b2d9855;transition:.6s}
+nav a:hover{background:#a575dc;color:#160826;box-shadow:0 0 20px #a575dc}
+.laman{min-height:88vh;display:flex;flex-direction:column;justify-content:center;gap:22px;padding:56px 0}
+main h2,footer h2{font-size:clamp(2rem,4.6vw,3.4rem);margin:0}
+h1{font-size:clamp(2.1rem,6vw,4.8rem)}
+h1,h2{text-shadow:0 2px 0 #7a4a05,0 6px 18px #000a,0 0 30px #e59e0b66,0 0 60px #a575dc66}
+h3{font-size:1.2rem;margin:8px 0 0}
+.orang,.panel,.album,.geser a,.lengkung a,.muka,input{border-radius:28px}
+.tingkat .orang{max-width:300px;min-height:136px}
+.liput{color:var(--muda);font-size:.9rem}
+.panel{width:100%;margin:0 auto;border-color:#a575dc77;background:radial-gradient(circle at 80% 30%,var(--w),transparent 65%),#140b24cc}
+.panel h2{font-size:clamp(1.9rem,3.6vw,2.8rem)}
+.geser a{height:190px}
+.orang,.album,.geser a,.lengkung a,.hero button{transition:translate .7s,box-shadow .7s}
+.orang:hover,.album:hover,.geser a:hover,.lengkung a:hover{translate:0 -8px;box-shadow:0 14px 40px #a575dcaa}
+.ubin{animation-duration:9s;border-radius:34%}
+.hias{position:absolute;pointer-events:none;width:clamp(36px,6vw,80px);top:0;filter:drop-shadow(0 0 12px #ffd200aa);transform-origin:top center;animation:ayun 7s ease-in-out infinite alternate}
+@keyframes ayun{from{rotate:-3deg}to{rotate:3deg}}
+.pemisah{display:block;width:min(360px,80%);margin:0 auto;filter:drop-shadow(0 0 8px #a575dc)}
+footer{margin:0 12px 12px;border:1px solid #a575dc77;border-radius:40px;padding:64px 5vw;background:radial-gradient(ellipse at 50% 0,#6b2d98aa,transparent 70%),#140b24}
+.surat{display:inline-block;padding:12px 26px;border:1px solid var(--emas);border-radius:99px;box-shadow:0 0 24px #ffd20055;max-width:100%}
 </style>
 </head>
 <body>
-<nav><b>SUBDIVISI DOKUMENTASI RDK UGM 1448 H</b><a href="#beranda">Beranda</a><a href="#tentang">Tentang Subdivisi</a><a href="#prerdk">Pre RDK</a><a href="#harian">Harian</a><a href="#subevent">Sub Event</a><a href="#fotografer">Fotografer</a></nav>
+<nav><b>SUBDIVISI DOKUMENTASI RDK UGM 1448 H</b><a href="#beranda">Beranda</a><a href="#tentang">Tentang Subdivisi</a><a href="#prerdk">Pre RDK</a><a href="#harian">Harian</a><a href="#subevent">Sub Event</a><a href="#fotografer">Fotografer</a><a href="#" onclick="event.preventDefault();document.getElementById('kontak').scrollIntoView()">Kontak</a></nav>
 <div id="hero" class="hero"><h1>Subdivisi Dokumentasi</h1><p>RDK UGM 1448 H</p><button onclick="document.getElementById('dok').scrollIntoView({behavior:'smooth'})">Lihat dokumentasi</button></div>
 <main id="isi"></main>
-<footer><h3>Hubungi Subdivisi Dokumentasi</h3><a href="mailto:subdivdokumentasirdk1448H@gmail.com">subdivdokumentasirdk1448H@gmail.com</a><p>Terima kasih sudah ikut merawat kenangan Ramadan ini.</p></footer>
+<footer id="kontak"><h2>Contact Center</h2><p>Subdivisi Dokumentasi RDK UGM 1448 H siap membantu permintaan foto, koreksi nama, atau penurunan foto.</p><a class="surat" href="mailto:subdivdokumentasirdk1448H@gmail.com">subdivdokumentasirdk1448H@gmail.com</a></footer>
 <dialog id="lihat"><img alt="" referrerpolicy="no-referrer"><button id="kiri">Sebelumnya</button> <button id="kanan">Berikutnya</button> <a class="tombol" id="unduh" target="_blank" rel="noopener">Unduh</a> <button onclick="lihat.close()">Tutup</button></dialog>
 <script src="data.js"></script>
 <script>
@@ -88,8 +113,10 @@ function beranda(){
   const menu=[panel('Pre RDK','prerdk','Awal perjalanan panitia.','#6b2d98aa',ALBUM.filter(a=>a.g==='prerdk').map(kartu)),
     panel('Harian','harian','Cerita tiga puluh hari Ramadan.','#b4610baa',hari.map(h=>el('a',{href:'#harian',textContent:'Hari '+ +h,onclick:()=>window.dipilih=h}))),
     panel('Sub Event','subevent','Momen besar RDK.','#0f8f7faa',ALBUM.filter(a=>a.g==='subevent').map(kartu))];
-  isi.replaceChildren(el('div',{className:'lengkung'},...SUB.map((n,i)=>el('a',{href:'#album='+encodeURIComponent('Sub Event/'+n),textContent:n,style:`--i:${i-2.5};--j:${Math.abs(i-2.5)}`}))),el('h2',{textContent:'Struktur Dokumentasi'}),bagan(),el('div',{className:'garis'}),
-    el('h2',{id:'dok',textContent:'Dokumentasi'}),...menu,el('p',{},cari),hasil,el('div',{className:'garis'}),el('h2',{textContent:'Para Fotografer'}),daftarFoto());
+  const laman=(...x)=>el('section',{className:'laman'},...x);
+  isi.replaceChildren(
+    laman(el('h2',{textContent:'Struktur Dokumentasi'}),bagan()),
+    laman(el('h2',{id:'dok',textContent:'Dokumentasi'}),el('p',{},cari),hasil,el('div',{className:'lengkung'},...SUB.map((n,i)=>el('a',{href:'#album='+encodeURIComponent('Sub Event/'+n),textContent:n,style:`--i:${i-2.5};--j:${Math.abs(i-2.5)}`}))),...menu));
 }
 function panel(judul,rute,ket,warna,kartuan){
   const baris=el('div',{className:'geser'},...kartuan),geser=d=>el('button',{className:'panah',textContent:d<0?'‹':'›',ariaLabel:d<0?'Geser kiri':'Geser kanan',onclick:()=>baris.scrollBy({left:d*340})});
@@ -129,7 +156,7 @@ function bagan(){
   for(const [j,n] of Object.entries(TIM))while(j.startsWith('Staf')&&n.length<4)n.push(o('Nama'));
   const kartuOrang=p=>el('div',{className:'orang'},
     el('div',{className:'muka',textContent:p.foto?'':p.nama[0],style:p.foto?`background-image:url("${p.foto}")`:''}),
-    el('div',{},el('b',{textContent:p.nama}),el('small',{textContent:p.fakultas}),el('small',{textContent:p.kampus})));
+    el('div',{},el('b',{textContent:p.nama}),el('small',{textContent:p.fakultas}),el('small',{textContent:p.kampus}),el('small',{className:'liput',textContent:'Liputan: '+((p.tugas||[]).join(', ')||'belum diisi')})));
   return el('section',{},...Object.entries(TIM).flatMap(([jabatan,orang],i)=>[i?el('div',{className:'garis'}):'',
     el('h3',{className:'judul',textContent:jabatan}),el('div',{className:'tingkat'},...orang.map(kartuOrang))]));
 }
@@ -143,11 +170,18 @@ function rute(){
   scrollTo(0,0);
 }
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);
-  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)e.target.animate([{opacity:0,transform:'translateY(40px) scale(.94)'},{opacity:1,transform:'none'}],{duration:750,easing:'ease-out'})}));
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)e.target.animate([{opacity:0,transform:'translateY(24px)',filter:'blur(6px)'},{opacity:1,transform:'none',filter:'blur(0)'}],{duration:1600,easing:'cubic-bezier(.16,1,.3,1)'})}));
 new MutationObserver(()=>isi.querySelectorAll('h2,h3,.orang,.album,.foto,.garis').forEach(x=>{if(!x.dataset.a){x.dataset.a=1;io.observe(x)}})).observe(isi,{childList:true,subtree:true});
 const ubin=[...Array(11)].map((_,i)=>{const a=Math.PI*(1-i/10);return el('i',{className:'ubin',ariaHidden:'true',style:`left:${50+44*Math.cos(a)}%;top:${74-64*Math.sin(a)}%;animation-delay:${-i*.4}s`})});
 document.getElementById('hero').prepend(...ubin);
 fetch('/api/foto?path='+encodeURIComponent('Pre RDK/First Gathering Staf Panitia')).then(r=>r.ok?r.json():[]).then(f=>f.length&&ubin.forEach((u,i)=>u.style.backgroundImage=`url(https://drive.google.com/thumbnail?id=${f[i%f.length].id}&sz=w300)`)).catch(()=>{});
+const svg=(isiSvg,kotak,kelas,gaya='')=>{const d=el('div');d.innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${kotak}" class="${kelas}" style="${gaya}" aria-hidden="true" fill="none" stroke="#ffd200" stroke-width="1.5">${isiSvg}</svg>`;return d.firstChild};
+const lentera='<path d="M30 0v46M18 58q12-22 24 0zM16 58h28l6 26-10 24H20L10 84zM30 58v50M20 108h20l-10 14z"/><path d="M24 76q6-12 12 0v18H24z" fill="#ffd200" opacity=".7"/>';
+const hero=document.getElementById('hero');
+[['left:3%'],['left:13%;margin-top:-30px;animation-delay:-3s'],['right:13%;margin-top:-30px;animation-delay:-5s'],['right:3%;animation-delay:-2s']].forEach(([g])=>hero.append(svg(lentera,'0 0 60 124','hias',g)));
+const mahkota='<path d="M0 20h130M230 20h130M150 30l-6-22 20 12 16-18 16 18 20-12-6 22z"/><circle cx="137" cy="20" r="3"/><circle cx="223" cy="20" r="3"/>';
+new MutationObserver(()=>isi.querySelectorAll('.laman>h2').forEach(h=>h.dataset.m||(h.dataset.m=1,h.before(svg(mahkota,'0 0 360 40','pemisah'))))).observe(isi,{childList:true});
+document.getElementById('kontak').prepend(svg(mahkota,'0 0 360 40','pemisah'));
 onhashchange=rute;rute();
 </script>
 </body>
