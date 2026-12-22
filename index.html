@@ -272,6 +272,27 @@ h2{font-size:1.75rem}
 .sambung{display:block}.sambung svg{height:30px}
 footer{margin:0 9vw 16px}.samping{margin:8px 9vw 20px}
 }
+
+#isiTim .orang{cursor:pointer}
+#profil{width:min(300px,82vw);text-align:center;border-radius:26px;box-shadow:0 0 40px #b84dff88}
+#profil[open]{animation:letup .6s cubic-bezier(.2,1.5,.4,1)}
+@keyframes letup{from{opacity:0;transform:scale(.6) translateY(60px) rotate(-4deg)}}
+#profil .muka{margin:0 auto 10px}#profil p{margin:10px 0}
+#galeri .thumb{animation:masukFoto .6s cubic-bezier(.2,1.2,.4,1) backwards}
+#galeri .thumb:nth-child(3n+2){animation-delay:.08s}#galeri .thumb:nth-child(3n){animation-delay:.16s}
+@keyframes masukFoto{from{opacity:0;transform:scale(.5) translateY(30px)}}
+#cahaya[open] img{animation:zoomFoto .5s cubic-bezier(.2,1.2,.4,1)}
+@keyframes zoomFoto{from{opacity:0;transform:scale(.6)}}
+@media(max-width:700px){
+header{padding-top:66px}
+header h1,header h1 em{font-family:'Great Vibes',cursive;font-style:normal;font-weight:400}
+header h1{font-size:clamp(2.3rem,11.5vw,3.1rem)}header h1 em{display:block;white-space:nowrap}header h1 .sub{font:600 .85rem Cinzel,serif}
+header>div:first-child::before{inset:auto;top:-14px;left:-6px;right:-6px;height:96px;border-radius:50%;rotate:-4deg;animation:none;border-color:#c8960c99}
+header p{margin-bottom:26px}
+#pre::after{content:"Klik untuk melihat foto";width:max-content;margin:6px auto 0;padding:6px 16px;border:1px solid #c77dff;border-radius:99px;background:#f7f0ff;box-shadow:0 6px 16px #9b4dff44;animation:ayun 2.2s ease-in-out infinite alternate}
+#galeri{width:96vw;padding:12px}#galeri #foto{grid-template-columns:repeat(3,1fr);gap:5px}
+#galeri .thumb{aspect-ratio:1;border-radius:8px}#galeri h2{font-size:1.4rem}
+}
 </style>
 </head>
 <body>
@@ -287,6 +308,7 @@ footer{margin:0 9vw 16px}.samping{margin:8px 9vw 20px}
 <footer><p>Arsip Visual Resmi oleh Subdivisi Dokumentasi, Divisi Multimedia RDK UGM 1448 H.</p><p><a href="mailto:subdivdokumentasirdk1448H@gmail.com"><em>subdivdokumentasirdk1448H@gmail.com</em></a></p><p><a href="#pre">Pre-RDK</a> · <a href="#event">Sub-Event</a> · <a href="#tim">Tim</a></p><small>© 2026–2027 Subdivisi Dokumentasi RDK UGM 1448 H</small></footer>
 <dialog id="galeri"><button onclick="galeri.close()">Tutup</button><h2 id="judulG"></h2><div class="saring" id="agenda"></div><p id="status"></p><div class="kisi" id="foto"></div><p class="tengah"><button id="lagi" hidden></button></p></dialog>
 <dialog id="cahaya"><img alt="Foto dokumentasi" referrerpolicy="no-referrer"><p class="tengah"><button id="kiri">‹</button><span id="angka"></span><button id="kanan">›</button><a class="btn utama" id="unduh" target="_blank" rel="noopener">Unduh</a><button onclick="cahaya.close()">Tutup</button></p></dialog>
+<dialog id="profil" onclick="if(event.target===this)this.close()"></dialog>
 <dialog id="cari"><input id="kata" placeholder="Misal: hari 12 tarawih" aria-label="Cari arsip"><div class="saring" id="hasil"></div><button onclick="cari.close()">Tutup</button></dialog>
 <script src="data.js"></script>
 <script>
@@ -298,7 +320,7 @@ let daftar=[],tampil=0,ke=0,minta=0;
 function lihat(i){ke=(i+daftar.length)%daftar.length;cahaya.querySelector('img').src=thumb(daftar[ke],1600);$('unduh').href='https://drive.google.com/uc?export=download&id='+daftar[ke].id;$('angka').textContent=`${ke+1} / ${daftar.length}`;if(!cahaya.open)cahaya.showModal()}
 $('kiri').onclick=()=>lihat(ke-1);$('kanan').onclick=()=>lihat(ke+1);
 addEventListener('keydown',e=>{if(cahaya.open&&e.key==='ArrowLeft')lihat(ke-1);if(cahaya.open&&e.key==='ArrowRight')lihat(ke+1)});
-function tambah(){daftar.slice(tampil).forEach((f,j)=>{const i=tampil+j;$('foto').append(el('img',{className:'thumb',src:thumb(f,500),alt:'Foto '+(i+1),loading:'lazy',referrerPolicy:'no-referrer',tabIndex:0,onclick:()=>lihat(i),onkeydown:e=>e.key==='Enter'&&lihat(i)}))});tampil=daftar.length;$('lagi').hidden=true}
+function tambah(){daftar.slice(tampil).forEach((f,j)=>{const i=tampil+j;$('foto').append(el('img',{className:'thumb',src:thumb(f,500),alt:'Foto '+(i+1),loading:'lazy',referrerPolicy:'no-referrer',tabIndex:0,onclick:()=>lihat(i),onkeydown:e=>e.key==='Enter'&&lihat(i)}))});[...$('foto').children].forEach((x,i)=>x.style.animationDelay=Math.min(i,24)*40+'ms');tampil=daftar.length;$('lagi').hidden=true}
 $('lagi').onclick=tambah;
 async function muat(path){
   const no=++minta;daftar=[];tampil=0;$('foto').replaceChildren();$('lagi').hidden=true;$('status').textContent='Memuat foto…';
@@ -329,9 +351,14 @@ let n=0;
 const tim=['Koordinator Divisi','Koordinator Subdivisi','Videografi','Fotografi','Manajemen'].flatMap((g,gi)=>{
   const [jabatan,isi]=Object.entries(TIM).find(([k])=>k.includes(g));
   while(gi>1&&isi.length<4)isi.push(o('Nama'));
-  return isi.map(p=>{const palsu=/^(Nama|Foto \d|Video \d|Aset \d)/.test(p.nama),i=n++;return{...p,jabatan,g:gi<2?1:gi,nama:palsu?contoh[i%14]+' (contoh)':p.nama,fakultas:/^Fakultas( \.+)?$/.test(p.fakultas)?fak[i%7]:p.fakultas}})});
-const kartuTim=p=>el('article',{className:'kartu orang'+(p.g===1?' pimpin':'')},
+  return isi.map(p=>{const palsu=/^(Nama|Foto \d|Video \d|Aset \d)/.test(p.nama),i=n++;return{...p,jabatan,g:gi<2?1:gi,nama:palsu?contoh[i%14]+' (contoh)':p.nama.replace('Muhammad Azmi','M. Azmi'),fakultas:/^Fakultas( \.+)?$/.test(p.fakultas)?fak[i%7]:p.fakultas}})});
+const kartuTim=p=>el('article',{className:'kartu orang'+(p.g===1?' pimpin':''),tabIndex:0,role:'button',onclick:()=>profilBuka(p),onkeydown:e=>e.key==='Enter'&&profilBuka(p)},
   el('div',{className:'muka',textContent:p.foto?'':p.nama[0],style:p.foto?`background-image:url("${p.foto}")`:''}),el('h3',{textContent:p.nama}),el('div',{textContent:p.jabatan}),el('div',{textContent:p.fakultas}),el('small',{className:'hari'+(p.tugas?.length?'':' kosong'),textContent:'Penugasan: '+((p.tugas||[]).join(', ')||'belum diisi')}));
+function profilBuka(p){
+  const baris=(j,isi)=>el('p',{},el('b',{textContent:j}),el('br'),isi||'belum diisi');
+  $('profil').replaceChildren(el('div',{className:'muka',textContent:p.foto?'':p.nama[0],style:p.foto?`background-image:url("${p.foto}")`:''}),el('h3',{textContent:p.nama}),el('small',{textContent:p.jabatan}),
+    baris('Program studi',p.fakultas.replace(/^Program Studi /,'')),baris('Semester',p.semester),baris('Tugas yang diselesaikan',(p.tugas||[]).join(', ')),el('button',{textContent:'Tutup',onclick:()=>$('profil').close()}));
+  $('profil').showModal()}
 pilihan('saringTim',['Semua (14)','Koor (2)','Videografi (4)','Fotografi (4)','Manajemen Aset Digital (4)'],s=>{
   const pilih=tim.filter(p=>!s||p.g===s);
   $('isiTim').replaceChildren(...[...new Set(pilih.map(p=>p.jabatan))].map(jb=>el('div',{className:'grup'+(jb.startsWith('Koordinator')?' koor':'')},el('h3',{className:'jabatan',textContent:jb}),el('div',{className:'tingkat'},...pilih.filter(p=>p.jabatan===jb).map(kartuTim)))));
