@@ -176,7 +176,7 @@ header .mini button{box-shadow:0 0 36px #b84dffcc,0 18px 40px #000c}
 <nav><a href="#beranda"><b>DOKUMENTASI<em>.RDK</em></b> <small>1448 H Archive</small></a>
 <div><a href="#beranda">Beranda</a><a href="#pre">Pre-RDK</a><a href="#event">Sub-Event</a><a href="#tim">Tim Kami</a><a href="#jurnal">Jurnal 30 Hari</a></div>
 <button id="bukaCari">⌕ Cari Arsip</button></nav>
-<header id="beranda"><div><h1><em>Lens Documentation</em><span class="sub">RDK UGM 1448 H</span></h1><p>Halo! Kami Subdivisi Dokumentasi. Lewat lensa, kami menyimpan setiap senyum, doa, dan kebersamaan Ramadhan di Kampus agar bisa kamu kenang lagi.</p><a class="btn utama" href="#pre">Jelajahi Arsip →</a></div>
+<header id="beranda"><div><h1><em>Lensa Kamera</em><span class="sub">Dokumentasi RDK UGM 1448 H</span></h1><p>Halo! Kami Subdivisi Dokumentasi, bagian dari Panitia RDK UGM 1448 Hijriah. Bersama Dokumentasi, kami menyimpan setiap senyum, doa, dan kebersamaan Ramadhan di Kampus agar bisa kamu kenang lagi.</p><a class="btn utama" href="#pre">Jelajahi Momen RDK-mu →</a></div>
 <div><div class="mini" id="mini"></div><p class="tengah"><button id="mundur" aria-label="Sebelumnya">‹</button><button id="maju" aria-label="Berikutnya">›</button></p></div></header>
 <section id="pre"><h2>Pre-RDK</h2><div id="isiPre"></div></section>
 <section id="event"><h2>Sub-Event Utama</h2><div id="panggung"><div><h3 id="namaE"></h3><p>Sub-event RDK UGM 1448 H</p><button class="utama" id="lihatE">Lihat Foto →</button><p><button id="eKiri" aria-label="Event sebelumnya">‹</button> <button id="eKanan" aria-label="Event berikutnya">›</button></p></div><div class="mini" id="fotoE"></div></div><div class="saring" id="isiEvent"></div></section>
@@ -217,16 +217,16 @@ function panggung(i){ev=(i+SUB.length)%SUB.length;const n=SUB[ev],path='Sub Even
   [...$('isiEvent').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===ev));}
 $('isiEvent').append(...SUB.map((n,i)=>el('button',{textContent:n,onclick:()=>panggung(i)})));
 $('eKiri').onclick=()=>panggung(ev-1);$('eKanan').onclick=()=>panggung(ev+1);panggung(0);
-const contoh=['Alya Rahmawati','Bagas Pratama','Citra Lestari','Dimas Nugroho','Eka Putri','Fajar Hidayat','Gita Anjani','Hanif Ramadhan','Intan Permata','Joko Saputra','Kirana Dewi','Lukman Hakim','Maya Safitri','Naufal Akbar'];
-const fak=['Fakultas Teknik','Fakultas Ilmu Budaya','Fakultas Hukum','Fakultas Biologi','FISIPOL','FMIPA','Fakultas Psikologi'];
+const contoh=['Muhammad Azmi Noor Falah','Fiki Nurul Azizah','Daneswara Ramadhana R. W.','Fayyadl Tsaqib','Ganang Furqon Nawawi','Fahmi Irfan Faiz','Muhammad Ridwan Ilhamsyah','Naufal Laudzaki','Rafi Surya Ramadhan','Syahidah Nada A.','Herjun','Maylane','Radya Parayudha','Fikri Asshidiqi'];
+const fak=['Fakultas Teknik','Fakultas Filsafat','Fakultas','Fakultas','Fakultas','Fakultas','Fakultas'];
 let n=0;
 const tim=['Koordinator Divisi','Koordinator Subdivisi','Videografi','Fotografi','Manajemen'].flatMap((g,gi)=>{
   const [jabatan,isi]=Object.entries(TIM).find(([k])=>k.includes(g));
   while(gi>1&&isi.length<4)isi.push(o('Nama'));
-  return isi.map(p=>{const palsu=/^(Nama|Foto \d|Video \d|Aset \d)/.test(p.nama),i=n++;return{...p,jabatan,g:gi<2?1:gi,nama:palsu?contoh[i%14]+' (contoh)':p.nama,fakultas:/^Fakultas( \.+)?$/.test(p.fakultas)?fak[i%7]:p.fakultas}})});
+  return isi.map(p=>{const `palsu=/^(Nama|Foto \d|Video \d|Aset \d)/.test(p.nama),i=n++;return{...p,jabatan,g:gi<2?1:gi,nama:palsu?contoh[i%14]+' (contoh)':p.nama,fakultas:/^Fakultas( \.+)?$/.test(p.fakultas)?fak[i%7]:p.fakultas}})});
 const kartuTim=p=>el('article',{className:'kartu orang'+(p.g===1?' pimpin':'')},
   el('div',{className:'muka',textContent:p.foto?'':p.nama[0],style:p.foto?`background-image:url("${p.foto}")`:''}),el('h3',{textContent:p.nama}),el('div',{textContent:p.jabatan}),el('div',{textContent:p.fakultas}),el('small',{className:'hari',textContent:'Penugasan: '+((p.tugas||[]).join(', ')||'belum diisi')}));
-pilihan('saringTim',['Semua (14)','Pimpinan (2)','Videografi (4)','Fotografi (4)','Manajemen Aset Digital (4)'],s=>{
+pilihan('saringTim',['Semua (14)','Koordinator (2)','Videografi (4)','Fotografi (4)','Manajemen Aset Digital (4)'],s=>{
   const pilih=tim.filter(p=>!s||p.g===s);
   $('isiTim').replaceChildren(...[...new Set(pilih.map(p=>p.jabatan))].map(jb=>el('div',{className:'grup'+(jb.startsWith('Koordinator')?' koor':'')},el('h3',{className:'jabatan',textContent:jb}),el('div',{className:'tingkat'},...pilih.filter(p=>p.jabatan===jb).map(kartuTim)))));
   if(!s){const g=el('div',{className:'sambung'});g.innerHTML='<svg viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path d="M25 0V20H75V0M50 20V60M16.7 60V40H83.3V60"/></svg>';$('isiTim').querySelectorAll('.koor')[1].after(g)}
@@ -275,7 +275,7 @@ document.body.append(el('aside',{className:'samping'},
   el('div',{className:'kotak'},el('span',{className:'sabit',textContent:'☾'}),el('h3',{textContent:'Ramadan'}),el('small',{textContent:'1448 H · mulai ±8 Februari 2027'}),kisiKal()),
   el('div',{className:'kotak'},el('strong',{textContent:Math.max(0,Math.ceil((AWAL-new Date())/864e5))}),el('small',{textContent:'hari menuju Ramadan (perkiraan)'})),
   el('div',{className:'kotak'},el('div',{className:'piringan',textContent:'♪'}),el('button',{id:'putarSamping',textContent:'Putar musik',onclick:()=>tMusik.click()})),
-  el('div',{className:'kotak menu'},...[['📷 Pre-RDK','#pre'],['✨ Sub-Event','#event'],['👥 Tim Kami','#tim'],['🌙 Jurnal','#jurnal']].map(([t,h])=>el('a',{textContent:t,href:h})))),kal,el('div',{className:'alat'},el('button',{textContent:'🗓',ariaLabel:'Buka kalender Ramadan',onclick:()=>kal.showModal()}),tMusik));
+  el('div',{className:'kotak menu'},...[['Pre-RDK','#pre'],['Sub-Event','#event'],['Tim Kami','#tim'],['Jurnal','#jurnal']].map(([t,h])=>el('a',{textContent:t,href:h})))),kal,el('div',{className:'alat'},el('button',{textContent:'🗓',ariaLabel:'Buka kalender Ramadan',onclick:()=>kal.showModal()}),tMusik));
 addEventListener('pointerdown',e=>{if(!gerak||!e.target.closest('button,a'))return;const r=el('i',{className:'riak',style:`left:${e.clientX}px;top:${e.clientY}px`});(e.target.closest('dialog')||document.body).append(r);r.animate([{scale:1,opacity:1},{scale:5,opacity:0}],600).onfinish=()=>r.remove()});
 </script>
 </body>
