@@ -174,6 +174,28 @@ header .mini button{box-shadow:0 0 36px #b84dffcc,0 18px 40px #000c}
 #isiPre .lebar{flex-direction:column;justify-content:flex-end;align-items:center;gap:12px;padding:20px 14px;cursor:pointer;text-shadow:0 2px 10px #000}
 .ajakan{font:700 .85rem Manrope,sans-serif;text-shadow:none;color:#1b1030;background:var(--emas);border-radius:99px;padding:7px 14px;animation:ajak 1.6s ease-in-out infinite}
 @keyframes ajak{50%{transform:scale(1.08);box-shadow:0 0 22px var(--emas)}}
+
+@media(max-width:700px){
+body{font-size:13px}
+nav{padding:8px 3vw;gap:6px}nav div{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;gap:14px}nav button{padding:5px 12px}
+header{min-height:0;padding:28px 5vw 8px;gap:8px;text-align:center}header>div{flex-basis:100%}header>div:first-child::before{display:none}
+h1{font-size:2.9rem}h1 .sub{font-size:1.05rem}h2{font-size:2.3rem}
+header .mini{height:270px}
+header .mini button,header .mini button:nth-child(2){width:160px;height:230px;margin-left:-80px}
+section{padding:32px 4vw}
+#isiPre{padding:10px 0}#isiPre .lebar{min-height:230px;width:44vw;padding:12px 8px;font-size:1rem;margin:0 -2px}.ajakan{font-size:.68rem;padding:6px 8px}
+#panggung{padding:16px;gap:10px;text-align:center}#panggung>div{flex-basis:100%}
+#panggung .mini{gap:6px}#panggung .mini button,#panggung .mini button:first-child{height:130px}
+#isiEvent{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto}#isiEvent button{flex:none;font-size:.8rem}
+#isiTim{gap:4px}.jabatan{font-size:1.1rem;margin:10px 0 6px}
+#isiTim .grup .tingkat{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding:8px 2px}
+#isiTim .grup.koor{grid-column:span 3}#isiTim .koor .tingkat{justify-content:center}
+#isiTim .grup .orang{flex:0 0 38vw;scroll-snap-align:start;padding:8px;border-radius:18px}#isiTim .koor .orang{flex-basis:100%}
+#isiTim .grup .muka{height:100px}#isiTim h3{font-size:1rem}
+#isiTim .grup:not(.koor) .jabatan::after{content:" · geser →";font:400 .7rem Manrope,sans-serif}
+footer{padding:28px 4vw}
+.alat{right:8px;bottom:8px}.alat button{width:40px;height:40px;font-size:1rem}
+}
 </style>
 </head>
 <body>
@@ -257,7 +279,7 @@ $('maju').onclick=()=>{geser=(geser+1)%Math.max(sorot.length,3);slide()};
 slide();ambil('Sorotan').then(f=>f.length?f:ambil('Pre RDK/'+PRE[0])).then(f=>{sorot=f.slice(0,8);slide()}).catch(()=>{});
 for(let i=0;i<2;i++)document.body.append(el('i',{className:'orb',style:`left:${i*60}vw;top:${i*50}vh;${i?'background:#eab308;opacity:.1':''}`}));
 for(let i=0;i<14;i++)$('beranda').append(el('span',{className:'bintang',textContent:'✦',ariaHidden:'true',style:`position:absolute;z-index:0;left:${Math.random()*95}%;top:${Math.random()*90}%;animation-delay:${-i}s`}));
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;if(!matchMedia('(prefers-reduced-motion:reduce)').matches)e.target.animate([{opacity:0,translate:'0 30px'},{opacity:1,translate:'0 0'}],{duration:1200,easing:'ease-out'})}));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;if(!matchMedia('(prefers-reduced-motion:reduce)').matches)e.target.animate([{opacity:0,scale:.8,translate:'0 40px',filter:'blur(10px) brightness(2)'},{opacity:1,scale:1,translate:'0 0',filter:'blur(0) brightness(1)'}],{duration:1100,delay:[...e.target.parentNode.children].indexOf(e.target)%7*90,easing:'cubic-bezier(.2,1.2,.3,1)',fill:'backwards'})}));
 document.querySelectorAll('section h2,.kartu').forEach(x=>io.observe(x));
 const gerak=!matchMedia('(prefers-reduced-motion:reduce)').matches,bebas=()=>gerak&&!document.querySelector('dialog[open]')&&!document.hidden;
 setInterval(()=>bebas()&&!document.querySelector('header:hover')&&$('maju').click(),5000);
