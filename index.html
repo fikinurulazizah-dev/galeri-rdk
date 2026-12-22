@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dokumentasi RDK UGM 1448 H</title>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Great+Vibes&family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,700;1,600&family=Manrope:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Parisienne&family=Great+Vibes&family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,700;1,600&family=Manrope:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0b0812;--panel:#140f20;--ungu:#b84dff;--emas:#fde047}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -175,53 +175,59 @@ header .mini button{box-shadow:0 0 36px #b84dffcc,0 18px 40px #000c}
 .ajakan{font:700 .85rem Manrope,sans-serif;text-shadow:none;color:#1b1030;background:var(--emas);border-radius:99px;padding:7px 14px;animation:ajak 1.6s ease-in-out infinite}
 @keyframes ajak{50%{transform:scale(1.08);box-shadow:0 0 22px var(--emas)}}
 
-@media(max-width:700px){
-body{font-size:13px}
-nav{padding:8px 3vw;gap:6px}nav div{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;gap:14px}nav button{padding:5px 12px}
-header{min-height:0;padding:28px 5vw 8px;gap:8px;text-align:center}header>div{flex-basis:100%}header>div:first-child::before{display:none}
-h1{font-size:2.9rem}h1 .sub{font-size:1.05rem}h2{font-size:2.3rem}
-header .mini{height:270px}
-header .mini button,header .mini button:nth-child(2){width:160px;height:230px;margin-left:-80px}
-section{padding:32px 4vw}
-#isiPre{padding:10px 0}#isiPre .lebar{min-height:230px;width:44vw;padding:12px 8px;font-size:1rem;margin:0 -2px}.ajakan{font-size:.68rem;padding:6px 8px}
-#panggung{padding:16px;gap:10px;text-align:center}#panggung>div{flex-basis:100%}
-#panggung .mini{gap:6px}#panggung .mini button,#panggung .mini button:first-child{height:130px}
-#isiEvent{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto}#isiEvent button{flex:none;font-size:.8rem}
-#isiTim{gap:4px}.jabatan{font-size:1.1rem;margin:10px 0 6px}
-#isiTim .grup .tingkat{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding:8px 2px}
-#isiTim .grup.koor{grid-column:span 3}#isiTim .koor .tingkat{justify-content:center}
-#isiTim .grup .orang{flex:0 0 38vw;scroll-snap-align:start;padding:8px;border-radius:18px}#isiTim .koor .orang{flex-basis:100%}
-#isiTim .grup .muka{height:100px}#isiTim h3{font-size:1rem}
-#isiTim .grup:not(.koor) .jabatan::after{content:" · geser →";font:400 .7rem Manrope,sans-serif}
-footer{padding:28px 4vw}
-.alat{right:8px;bottom:8px}.alat button{width:40px;height:40px;font-size:1rem}
-}
 
+
+#musikAtas{display:none}
 @media(max-width:700px){
-body{font-size:12.5px}h1{font-size:2.4rem}h1 .sub{font-size:.9rem}h2{font-size:1.9rem}
-.bintang,.kartu::after,header::after,.alat{display:none}
-header .mini{height:210px}header .mini button,header .mini button:nth-child(2){width:128px;height:175px;top:14px;margin-left:-64px;border-width:1px;border-radius:14px;box-shadow:0 0 16px #b84dff88}
-section{padding:26px 5vw}
-#isiPre{gap:10px}#isiPre .lebar,#isiPre .lebar+.lebar{rotate:none;animation:none;outline:0;width:44vw;min-height:120px;margin:0;border-width:1px;border-radius:14px;font-size:.9rem}
-#panggung{box-shadow:none;padding:14px}#namaE{font-size:1.15rem}#panggung .mini button,#panggung .mini button:first-child{height:100px;box-shadow:none}
-#isiTim .grup .orang,#isiTim .koor .orang{animation:none;box-shadow:none;border-width:1px;border-radius:14px;text-align:center;font-size:.72rem}
-#isiTim .grup:not(.koor) .orang{flex-basis:31vw}
-#isiTim .grup .muka{width:54px;height:54px;border-radius:50%;margin:0 auto 6px;font-size:1.2rem}#isiTim h3{font-size:.85rem;font-family:Manrope,sans-serif}
-#isiHari{gap:5px}#isiHari .kartu{flex-basis:calc((100% - 30px)/7);aspect-ratio:1;min-height:0;outline:0;border-radius:10px;padding:0;font:700 .7rem Manrope,sans-serif}
-#isiHari .kartu::before{display:none}#isiHari .hari{font-size:.65rem}
-.saring button,#lagiHari{padding:5px 11px;font-size:.75rem}
-footer{margin:0 4vw 16px}footer::before{font-size:1.6rem}
-.samping{display:block;margin:10px 5vw 20px;text-align:center}
-.samping .kotak{border:1px solid #c77dff55;border-radius:18px;padding:14px;margin-bottom:10px;background:#ffffff08}
-.samping h3{font-size:1.7rem;margin:0}.samping .kalender{max-width:320px;margin:10px auto}
-.samping strong{display:block;font-size:1.8rem;color:var(--emas)}
-.samping .piringan,.samping .sabit,.samping .menu{display:none}}
+:root{--emas:#c8960c}
+body{font-size:13px;background:#fff;color:#2a1446}
+body::after,body::before{display:none}.orb,.alat{display:none}
+nav{top:8px;margin:8px 10px 0;border:1px solid #e3ccff;border-radius:22px;background:#fffffff0;box-shadow:0 8px 26px #9b4dff33;padding:10px 12px;gap:8px;justify-content:center}
+nav>a{flex-basis:100%;text-align:center;font:400 1.5rem Parisienne,cursive;color:#5b1fb0}nav>a b{font-weight:400}nav em{color:#8b2be2;text-shadow:none}nav small{display:none}
+nav div{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;gap:6px}nav div a{padding:3px 10px;border-radius:99px;background:#f4ebff;font-size:.78rem}
+#musikAtas{display:inline-block}#musikAtas,#bukaCari{padding:5px 14px;font-size:.78rem}
+button,.btn,input{background:#f7f0ff;color:#3b1670}
+.utama,[aria-pressed=true]{background:linear-gradient(100deg,#ffd84d,#fff0a8,#ffd84d);color:#2a1446}
+h1,h2,#namaE,header h1,header h1 em{color:#4a168f;text-shadow:0 0 16px #c77dff77;animation:none}
+h1,header h1 em,h2{font-family:Parisienne,cursive}h1{font-size:2.9rem}h1 .sub{font:600 1rem Cinzel,serif;color:#6b2d98}h2{font-size:2.3rem}
+em,.hari,.jabatan{color:#8b5a00;text-shadow:none}
+header{min-height:0;padding:30px 6vw 12px;gap:14px;text-align:center;background:radial-gradient(ellipse at top,#efdcff,#fff 70%);box-shadow:0 6px 24px #b84dff33}
+header>div{flex-basis:100%}header>div:first-child::before{inset:-12px 4px}
+header::before{opacity:.12}
+header .mini{height:175px}header .mini button,header .mini button:nth-child(2){width:100px;height:140px;margin-left:-50px;top:12px;box-shadow:0 8px 20px #6b2d9855}
+.bintang{font-size:.7rem}
+.gantung{display:block;width:22px;top:150px}.gantung+.gantung{right:2px}.gantung:not(.gantung+.gantung){left:2px}
+section{padding:36px 6vw}
+.kartu{background:#fff;color:#2a1446}
+#isiPre{padding:18px 0}#isiPre .lebar{width:40vw;min-height:200px;margin:0 2px;font-size:1rem;color:#fff;background:linear-gradient(#0f766e,#5b1fb0)}
+#panggung{padding:18px;gap:12px;text-align:center;background:#f8f2ff;box-shadow:0 8px 30px #9b4dff33}#panggung>div{flex-basis:100%}
+#namaE{font:700 1.3rem Cinzel,serif;background:none;color:#4a168f;-webkit-text-fill-color:#4a168f;filter:none}
+#panggung .mini{gap:8px}#panggung .mini button{height:125px}#panggung .mini button:first-child{height:150px}
+#isiEvent{gap:6px}#isiEvent button{font-size:.75rem;padding:6px 10px}
+.saring button,#lagiHari{font-size:.75rem;padding:5px 11px}
+#isiTim{gap:8px}#isiTim .grup.koor{grid-column:span 3}.jabatan{font-size:1rem}
+#isiTim .tingkat{gap:10px}
+#isiTim .grup .orang,#isiTim .koor .orang{flex:0 0 calc(50% - 5px);padding:8px;border-radius:20px;background:#fff;box-shadow:0 6px 18px #9b4dff33;font-size:.74rem}
+#isiTim .koor .orang{flex-basis:100%}
+#isiTim .grup .muka{height:105px;background-color:#5b1fb0}#isiTim h3{font-size:.95rem}
+#isiHari{gap:8px}#isiHari .kartu{flex-basis:calc((100% - 24px)/4);color:#fff;background:radial-gradient(circle,#0f766e,#3b1670 75%);font-size:.8rem}
+#isiHari .hari{color:#ffe680}#isiHari .kartu::before{font-size:1.2rem;color:#ffe680}
+footer{margin:0 5vw 20px;background:#f8f2ff;border-color:#d9bbff}footer::before{color:#4a168f;font-size:1.8rem}
+dialog{background:#fff;color:#2a1446}
+.samping{display:block;margin:10px 6vw 24px;text-align:center}
+.samping .kotak{border:1px solid #d9bbff;border-radius:22px;padding:14px;margin-bottom:12px;background:#fbf7ff;box-shadow:0 6px 18px #9b4dff22}
+.samping .kotak:first-child{border-radius:100px 100px 22px 22px}
+.samping h3{font:400 2rem Parisienne,cursive;margin:0;color:#4a168f}.samping .kalender{max-width:300px;margin:10px auto}.samping .kalender button{font-size:.75rem}
+.sabit{font-size:1.4rem;color:var(--emas)}.samping strong{display:block;font-size:2rem;color:#6b2d98}
+.piringan{width:62px;height:62px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;color:#ffe680;background:repeating-radial-gradient(#111 0 3px,#5b1fb0 4px 6px);animation:putar 6s linear infinite paused}.bunyi .piringan{animation-play-state:running}
+.samping .menu a{display:inline-block;padding:5px 10px}
+}
 </style>
 </head>
 <body>
 <nav><a href="#beranda"><b>DOKUMENTASI<em>.RDK</em></b> <small>1448 H Archive</small></a>
 <div><a href="#beranda">Beranda</a><a href="#pre">Pre-RDK</a><a href="#event">Sub-Event</a><a href="#tim">Tim Kami</a><a href="#jurnal">Jurnal 30 Hari</a></div>
-<button id="bukaCari">⌕ Cari Arsip</button></nav>
+<button id="musikAtas" aria-label="Putar atau hentikan musik">♪ Musik</button><button id="bukaCari">⌕ Cari Arsip</button></nav>
 <header id="beranda"><div><h1><em>Lensa Ramadan</em><span class="sub">Dokumentasi RDK UGM 1448 H</span></h1><p>Halo! Kami Subdivisi Dokumentasi, bagian dari panitia RDK UGM 1448 H. Bersama Dokumentasi, kami menyimpan setiap senyum, doa, dan kebersamaan Ramadhan di Kampus agar bisa kamu kenang kembali.</p><a class="btn utama" href="#pre">Jelajahi momen RDK-mu! →</a></div>
 <div><div class="mini" id="mini"></div><p class="tengah"><button id="mundur" aria-label="Sebelumnya">‹</button><button id="maju" aria-label="Berikutnya">›</button></p></div></header>
 <section id="pre"><h2>Pre-RDK</h2><div id="isiPre"></div></section>
@@ -316,11 +322,16 @@ const kal=el('dialog',{},el('h2',{textContent:'Kalender Ramadan'}),el('p',{textC
   kisiKal(),el('button',{textContent:'Tutup',onclick:()=>kal.close()}));
 // musik: unggah file "musik.mp3" sejajar index.html; kalau tidak ada, dipakai nada lembut
 const lagu=new Audio('musik.mp3');lagu.loop=true;lagu.volume=.35;let ctx,main=false;
-function nada(){ctx=new AudioContext();const v=ctx.createGain();v.gain.value=.025;v.connect(ctx.destination);[220,277.18,329.63,440].forEach((f,i)=>{const o=ctx.createOscillator(),g=ctx.createGain(),l=ctx.createOscillator(),d=ctx.createGain();o.frequency.value=f;g.gain.value=.5;l.frequency.value=.06+i*.03;d.gain.value=.45;l.connect(d).connect(g.gain);o.connect(g).connect(v);o.start();l.start()})}
-const tMusik=el('button',{textContent:'♪',ariaLabel:'Putar atau hentikan musik',onclick:async()=>{main=!main;tMusik.setAttribute('aria-pressed',main);document.body.classList.toggle('bunyi',main);$('putarSamping').textContent=main?'Hentikan musik':'Putar musik';
+function nada(){ctx=new AudioContext();const keluar=ctx.createGain();keluar.gain.value=.5;keluar.connect(ctx.destination);
+  const bunyi=(midi,t,lama,keras)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type='triangle';o.frequency.value=440*2**((midi-69)/12);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(keras,t+.04);g.gain.exponentialRampToValueAtTime(.001,t+lama);o.connect(g).connect(keluar);o.start(t);o.stop(t+lama)};
+  const akor=[[50,62,66,69],[45,61,64,69],[47,59,62,66],[42,57,61,66],[43,59,62,67],[38,57,62,66],[43,59,62,67],[45,61,64,69]],lagu=[78,76,74,73,71,69,71,73];
+  let n=0,t=ctx.currentTime+.1;
+  setInterval(()=>{while(t<ctx.currentTime+1.5){const k=n%8,[bas,...nt]=akor[k];bunyi(bas,t,2,.12);[0,1,2,1].forEach((x,j)=>bunyi(nt[x],t+j*.45,1.2,.07));if(Math.floor(n/8)%2)bunyi(lagu[k],t,1.9,.1);t+=1.8;n++}},300)}
+const tMusik=el('button',{textContent:'♪',ariaLabel:'Putar atau hentikan musik',onclick:async()=>{main=!main;tMusik.setAttribute('aria-pressed',main);document.body.classList.toggle('bunyi',main);$('musikAtas').textContent=main?'❚❚ Jeda':'♪ Musik';$('putarSamping').textContent=main?'Hentikan musik':'Putar musik';
   if(!main){lagu.pause();ctx?.suspend();return}
   if(ctx){ctx.resume();return}
   try{await lagu.play()}catch{if(main)nada()}}});
+$('musikAtas').onclick=()=>tMusik.click();
 document.body.append(el('aside',{className:'samping'},
   el('div',{className:'kotak'},el('span',{className:'sabit',textContent:'☾'}),el('h3',{textContent:'Ramadan'}),el('small',{textContent:'1448 H · mulai ±8 Februari 2027'}),kisiKal()),
   el('div',{className:'kotak'},el('strong',{textContent:Math.max(0,Math.ceil((AWAL-new Date())/864e5))}),el('small',{textContent:'hari menuju Ramadan (perkiraan)'})),
