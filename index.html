@@ -2,195 +2,167 @@
 <html lang="id">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Subdivisi Dokumentasi RDK UGM 1448 H</title>
-<link href="https://fonts.googleapis.com/css2?family=Almendra:wght@700&family=Alice&display=swap" rel="stylesheet">
+<title>Dokumentasi RDK UGM 1448 H</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,700;1,600&family=Manrope:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--hitam:#0a0612;--tua:#2d124d;--ungu:#6b2d98;--muda:#a575dc;--emas:#ffd200;--amber:#e59e0b;--gading:#fff8e7}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;color:var(--gading);font:500 1.15rem/1.6 Alice,serif;background:radial-gradient(ellipse at 50% 0,#6b2d9888,transparent 55%),radial-gradient(ellipse at 50% 100%,#2d124d,transparent 60%),var(--hitam) fixed}
+:root{--bg:#0b0812;--panel:#140f20;--ungu:#9333ea;--emas:#fde047}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:#f5f0ff;font:15px/1.6 Manrope,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;line-height:1.1;margin:0 0 14px}
+h1{font-size:clamp(2.8rem,7vw,5.6rem)}h2{font-size:clamp(2rem,4vw,3rem);text-align:center}
+em,.hari{color:var(--emas);text-shadow:0 0 22px #eab30888}
 a{color:inherit;text-decoration:none}
-nav{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 28px;padding:14px 4vw;background:#0a0612ee;border-bottom:1px solid #ffd20088;box-shadow:0 0 24px #a575dc66}
-nav b{flex-basis:100%;text-align:center;font:700 1.15rem Almendra,serif;letter-spacing:.06em;color:var(--emas)}
-nav a:hover{color:var(--emas)}
-.hero{min-height:78vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:60px 6vw;background:radial-gradient(ellipse at center,#a575dc44,transparent 62%)}
-h1,h2{font-family:Almendra,serif;font-weight:400;line-height:1.15;text-shadow:0 0 18px #ffd20077,0 0 48px var(--muda)}
-h1{font-size:clamp(3.6rem,11vw,9rem);margin:0;color:#fff3c4}
-h2{font-size:clamp(2.8rem,6vw,4.6rem);margin:30px 0 16px;color:#ffe680}
-h3{font:700 1.35rem Almendra,serif;color:var(--emas);margin:0 0 14px}
-.hero p{font:700 clamp(1.2rem,3vw,1.8rem) Almendra,serif;letter-spacing:.2em;color:var(--emas)}
-main{padding:30px 4vw 70px;text-align:center;min-height:60vh}
-input,select,button,.tombol{font:inherit;color:var(--gading);background:#1a0d2e;border:1px solid #ffd200aa;border-radius:4px;padding:10px 24px;cursor:pointer}
-input{width:100%;max-width:560px;text-align:center}
-:focus-visible{outline:2px solid var(--emas);outline-offset:3px}
-.kisi{display:grid;grid-template-columns:repeat(auto-fit,minmax(clamp(145px,17vw,240px),1fr));gap:24px;max-width:1300px;margin:auto}
-.kisi>*{width:100%;max-width:340px;justify-self:center}
-.album{display:flex;align-items:center;justify-content:center;min-height:170px;padding:22px;border:1px solid var(--emas);outline:1px solid #ffd20055;outline-offset:-8px;border-radius:90px 90px 8px 8px;background:linear-gradient(#4a1d7a,#1a0a2e);box-shadow:0 0 22px #a575dc77;font-size:1.35rem;transition:.4s;overflow-wrap:anywhere}
-.album:hover{box-shadow:0 0 30px #ffd20099;transform:translateY(-4px)}
-.foto{width:100%;aspect-ratio:3/2;object-fit:cover;border:1px solid #ffd20088;cursor:pointer}
-.tingkat{display:flex;flex-wrap:wrap;justify-content:center;gap:22px;max-width:1360px;margin:auto}
-.orang{display:flex;align-items:center;gap:14px;flex:1 1 250px;max-width:320px;padding:14px;text-align:left;border:1px solid var(--emas);border-radius:8px;background:linear-gradient(135deg,#3b1763,#1a0a2e);box-shadow:0 0 16px #ffd20055,0 8px 34px #c5132f88}
-.muka{flex:none;width:76px;height:96px;border:1px solid var(--emas);border-radius:40px 40px 4px 4px;background:#0a0612 center/cover;display:grid;place-items:center;font-size:2rem;color:var(--emas)}
-.orang b,.orang small,.tugas{display:block}
-.garis{width:1px;height:48px;margin:18px auto;background:var(--emas);box-shadow:0 0 10px 1px var(--muda)}
-dialog{background:#160b26;color:var(--gading);border:1px solid var(--emas);max-width:94vw}
-dialog::backdrop{background:#000d}
-dialog img{display:block;max-width:100%;max-height:72vh;margin:0 auto 12px}
-footer{text-align:center;padding:40px 5vw;border-top:1px solid #ffd20088;box-shadow:0 0 30px #a575dc55}
-footer a{color:var(--emas);overflow-wrap:anywhere}
+nav{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-between;align-items:center;padding:12px 4vw;background:#0b0812cc;backdrop-filter:blur(12px);border-bottom:1px solid #9333ea55}
+nav div{display:flex;flex-wrap:wrap;gap:18px}
+button,.btn,input{font:inherit;color:inherit;background:#ffffff0d;border:1px solid #9333ea88;border-radius:99px;padding:9px 18px;cursor:pointer}
+.utama,[aria-pressed=true]{background:linear-gradient(100deg,#facc15 40%,#fff6b0 50%,#facc15 60%) 0/250%;color:#1b1030;border-color:var(--emas);font-weight:700;animation:kilau 7s linear infinite}
+@keyframes kilau{to{background-position:-250%}}
+header{min-height:88vh;display:flex;flex-wrap:wrap;align-items:center;gap:30px;padding:50px 6vw;position:relative;transition:background 1.2s}
+header>div{flex:1 1 300px;position:relative}
+.mini{display:flex;gap:12px;align-items:flex-end}
+.mini button{flex:1;height:300px;border-radius:18px;background:center/cover;padding:0}
+.mini button:nth-child(2){height:350px}
+section{padding:80px 4vw;max-width:1300px;margin:auto}
+.kisi{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.kartu{background:var(--panel);border:1px solid #9333ea33;border-radius:20px;padding:20px;text-align:left;transition:.6s}
+.kartu:hover{border-color:var(--ungu);box-shadow:0 0 34px #9333ea77;translate:0 -5px}
+.event{min-height:190px;display:flex;align-items:flex-end;font:700 1.5rem 'Cormorant Garamond',serif;background:linear-gradient(160deg,#4c1d95,#140f20)}
+.lebar{width:100%;min-height:240px;margin-bottom:18px}
+.orang{box-shadow:0 0 22px #9333ea33;text-align:center}
+.pimpin{border-color:#a855f7;box-shadow:0 0 40px #9333ea99}
+.muka{width:92px;height:92px;margin:0 auto 12px;border-radius:50%;background:#2a1650 center/cover;display:grid;place-items:center;font-size:2rem;color:var(--emas)}
+.saring,.tengah{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px 0}
+dialog{width:min(1100px,95vw);max-height:92vh;background:var(--panel);color:inherit;border:1px solid var(--ungu);border-radius:20px}
+dialog::backdrop{background:#05030aee}
+.thumb{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:10px;cursor:pointer}
+#cahaya img{display:block;max-width:100%;max-height:74vh;margin:0 auto}
+.orb,.bintang{position:fixed;pointer-events:none;z-index:-1;animation:apung 18s ease-in-out infinite alternate}
+.orb{width:45vw;height:45vw;border-radius:50%;filter:blur(90px);opacity:.25;background:var(--ungu)}
+.bintang{color:var(--emas);animation-duration:7s}
+@keyframes apung{to{translate:30px -40px}}
+footer{text-align:center;padding:50px 5vw;border-top:1px solid #9333ea55;overflow-wrap:anywhere}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
-:root{--hijau:#22c9b0;--hutan:#0b5c5a}
-body{background:radial-gradient(ellipse at 0 30%,#0b5c5a99,transparent 45%),radial-gradient(ellipse at 100% 65%,#6b2d9877,transparent 45%),var(--hitam) fixed}
-h1,h2{font-weight:700;background:none;color:#ffd96b;text-shadow:0 1px 0 #fff3c4,0 4px 0 #7a4a05,0 8px 14px #000,0 0 36px #e59e0b88}
-h1{font-size:clamp(2.2rem,7vw,5.6rem);line-height:1.05}
-.hero{position:relative;overflow:hidden;min-height:clamp(540px,62vw,760px);justify-content:flex-end;padding-bottom:50px;background:radial-gradient(ellipse at 50% 20%,#22c9b0aa,transparent 55%),radial-gradient(ellipse at 50% 105%,#c5132f88,transparent 55%),linear-gradient(#08282b,var(--hitam));border-bottom:3px solid var(--amber)}
-.hero>h1,.hero>p,.hero>button{position:relative;max-width:66%}
-.hero button,.panel .tombol{background:linear-gradient(#ffe27a,#d98e0b);color:#2a1602;border:2px solid #fff0a8;box-shadow:0 0 18px #ffd20088,0 4px 0 #6b3d04;font-weight:700}
-.ubin{position:absolute;width:clamp(44px,8vw,110px);aspect-ratio:1;margin:calc(clamp(44px,8vw,110px)/-2);border-radius:22%;border:1px solid #ffd20099;background:linear-gradient(140deg,var(--hijau),var(--tua)) center/cover;box-shadow:0 0 22px #22c9b088;animation:apung 5s ease-in-out infinite alternate}
-@keyframes apung{to{translate:0 -10px}}
-.lengkung{display:flex;justify-content:center;gap:1vw;perspective:900px;padding:30px 0}
-.lengkung a{flex:1;max-width:170px;aspect-ratio:3/4;display:flex;align-items:flex-end;justify-content:center;padding:8px;font-size:clamp(.6rem,1.4vw,1.05rem);border:1px solid var(--emas);border-radius:12px;background:linear-gradient(160deg,var(--hijau),#0b3f45 45%,var(--tua));transform:rotateY(calc(var(--i)*-12deg)) scale(calc(.86 + var(--j)*.07));overflow-wrap:anywhere}
-.panel{display:flex;flex-wrap:wrap;align-items:center;gap:20px;text-align:left;max-width:1300px;margin:0 auto 26px;padding:28px;border:1px solid #ffd20077;border-radius:24px;box-shadow:0 0 30px var(--w);background:radial-gradient(circle at 80% 30%,var(--w),transparent 60%),#0d0a17}
-.teks{flex:1 1 220px}
-.teks h2{margin:0}
-.teks .tombol{display:inline-block}
-.gulung{flex:2 1 300px;min-width:0}
-.geser{display:flex;gap:16px;overflow-x:auto;scroll-behavior:smooth;padding:14px 4px}
-.geser a{flex:0 0 150px;height:210px;display:flex;align-items:flex-end;padding:12px;border-radius:8px;border:1px solid #fff5;background:linear-gradient(transparent,#000c),linear-gradient(150deg,var(--w),#160b26)}
-.geser a:first-child{flex-basis:180px;border-color:var(--emas)}
-.panah{border-radius:50%;width:46px;height:46px;padding:0;margin-right:8px}
+h1,h2,#namaE{font-family:'Cinzel Decorative',serif;text-shadow:0 0 12px #fde04799,0 0 40px #9333ea}
+h1{font-size:clamp(2.4rem,6.5vw,5.4rem)}
+header{border-bottom:3px solid var(--emas);box-shadow:0 6px 34px #fde04788}
+header>div:first-child::before{content:"";position:absolute;inset:-30px 0 30px -20px;border:1px solid #fde04766;border-radius:50%;rotate:-8deg;pointer-events:none}
+.mini button{border:1px solid #fff6;box-shadow:0 14px 40px #000a}
+#isiPre{display:flex;justify-content:center;padding:30px 0}
+#isiPre .lebar{width:min(250px,44vw);min-height:360px;margin:0 -6px;justify-content:center;text-align:center;rotate:-7deg;border:2px solid var(--emas);outline:1px solid #fde04766;outline-offset:-10px;border-radius:130px 130px 18px 18px;background:linear-gradient(#0f766e,#2e1065 65%,#0b0812)}
+#isiPre .lebar+.lebar{rotate:7deg}
+#panggung{display:flex;flex-wrap:wrap;gap:30px;align-items:center;padding:clamp(22px,4vw,54px);border-radius:28px;background:radial-gradient(circle at 75% 40%,var(--w),transparent 75%),#0f0b18;box-shadow:0 0 50px var(--w);transition:.8s}
+#panggung>div{flex:1 1 260px;min-width:0}
+#namaE{font-size:clamp(2rem,4.5vw,3.6rem)}
+#panggung .mini button{height:260px;border-radius:12px;background:linear-gradient(160deg,var(--w),#140f20) center/cover}
+#panggung .mini button:first-child{height:310px}
+#isiTim{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:22px 8px}
+#isiTim .orang{flex:0 0 250px;scroll-snap-align:center;border:1px solid #f43f8e;border-radius:26px;background:linear-gradient(#ffffff1a,#ffffff0a);text-align:left}
+#isiTim .muka{width:100%;height:230px;border-radius:18px;background-color:#3b1670}
+#isiTim .pimpin{border:2px solid var(--emas)}
+#isiHari{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+#isiHari .kartu{aspect-ratio:2/3;display:grid;place-items:center;border:1px solid var(--emas);outline:1px solid #fde04755;outline-offset:-9px;border-radius:14px;background:radial-gradient(circle,#0f766e,#1e1038 75%);font:700 1.2rem 'Cinzel Decorative',serif}
+#isiHari .kartu::before{content:"✦";color:var(--emas);font-size:2rem;align-self:end}
+footer{margin:0 3vw 20px;border:1px solid #ffffff22;border-radius:30px;background:#100d17}
+footer::before{content:"Simpan Kenangannya";display:block;font:italic 600 clamp(2rem,6vw,4.2rem) 'Cormorant Garamond',serif;color:#d8d0ea}
 
-nav{margin:10px 12px 0;top:10px;border:1px solid #a575dc88;border-radius:32px;gap:8px;background:linear-gradient(100deg,#2d124de8,#4a1d7ae8,#2d124de8);box-shadow:0 8px 34px #6b2d9899}
-nav b{font-size:clamp(.95rem,2.4vw,1.35rem);background:linear-gradient(90deg,#ffd200,#fff3c4,#a575dc,#ffd200) 0/300%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;animation:alir 14s linear infinite}
-@keyframes alir{to{background-position:300%}}
-nav a{font-size:1rem;padding:4px 16px;border:1px solid #a575dc66;border-radius:99px;background:#6b2d9855;transition:.6s}
-nav a:hover{background:#a575dc;color:#160826;box-shadow:0 0 20px #a575dc}
-.laman{min-height:88vh;display:flex;flex-direction:column;justify-content:center;gap:22px;padding:56px 0}
-main h2,footer h2{font-size:clamp(2rem,4.6vw,3.4rem);margin:0}
-h1{font-size:clamp(2.1rem,6vw,4.8rem)}
-h1,h2{text-shadow:0 2px 0 #7a4a05,0 6px 18px #000a,0 0 30px #e59e0b66,0 0 60px #a575dc66}
-h3{font-size:1.2rem;margin:8px 0 0}
-.orang,.panel,.album,.geser a,.lengkung a,.muka,input{border-radius:28px}
-.tingkat .orang{max-width:300px;min-height:136px}
-.liput{color:var(--muda);font-size:.9rem}
-.panel{width:100%;margin:0 auto;border-color:#a575dc77;background:radial-gradient(circle at 80% 30%,var(--w),transparent 65%),#140b24cc}
-.panel h2{font-size:clamp(1.9rem,3.6vw,2.8rem)}
-.geser a{height:190px}
-.orang,.album,.geser a,.lengkung a,.hero button{transition:translate .7s,box-shadow .7s}
-.orang:hover,.album:hover,.geser a:hover,.lengkung a:hover{translate:0 -8px;box-shadow:0 14px 40px #a575dcaa}
-.ubin{animation-duration:9s;border-radius:34%}
-.hias{position:absolute;pointer-events:none;width:clamp(36px,6vw,80px);top:0;filter:drop-shadow(0 0 12px #ffd200aa);transform-origin:top center;animation:ayun 7s ease-in-out infinite alternate}
-@keyframes ayun{from{rotate:-3deg}to{rotate:3deg}}
-.pemisah{display:block;width:min(360px,80%);margin:0 auto;filter:drop-shadow(0 0 8px #a575dc)}
-footer{margin:0 12px 12px;border:1px solid #a575dc77;border-radius:40px;padding:64px 5vw;background:radial-gradient(ellipse at 50% 0,#6b2d98aa,transparent 70%),#140b24}
-.surat{display:inline-block;padding:12px 26px;border:1px solid var(--emas);border-radius:99px;box-shadow:0 0 24px #ffd20055;max-width:100%}
-  .tingkat{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;max-width:1440px;margin:auto}
-.tingkat .orang{flex:1 1 320px;max-width:440px;min-height:120px;padding:16px 20px}
-.tingkat-atas{display:flex;flex-wrap:wrap;justify-content:center;gap:24px;max-width:1100px;margin:0 auto}
-.tingkat-atas>div{flex:1 1 380px;max-width:460px}
+#isiTim{display:block;overflow:visible}
+.jabatan{text-align:center;color:var(--emas);font-size:1.7rem;margin:26px 0 12px}
+.tingkat{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
+#isiTim .orang{flex:0 1 250px}
+@media(max-width:600px){#isiTim .orang{flex-basis:calc(50% - 8px);padding:12px}#isiTim .muka{height:150px}}
+
+#tim{max-width:1600px}
+#isiTim{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px 18px;align-items:start}
+.grup{grid-column:span 2;min-width:0}
+.grup.koor{grid-column:span 3}
+.jabatan{font-size:1.35rem;margin:18px 0 10px}
+#isiTim .orang{flex:0 1 calc(50% - 8px);min-width:0;padding:12px;overflow-wrap:anywhere}
+#isiTim .muka{height:clamp(130px,13vw,200px)}
+#isiTim .koor .orang{flex-basis:260px}
+@media(max-width:900px){.grup,.grup.koor{grid-column:span 6}#isiTim .koor .orang{flex-basis:220px}}
+@media(min-width:601px) and (max-width:900px){#isiTim .grup:not(.koor) .orang{flex-basis:calc(25% - 12px)}}
 </style>
 </head>
 <body>
-<nav><b>SUBDIVISI DOKUMENTASI RDK UGM 1448 H</b><a href="#beranda">Beranda</a><a href="#tentang">Tentang Subdivisi</a><a href="#prerdk">Pre RDK</a><a href="#harian">Harian</a><a href="#subevent">Sub Event</a><a href="#fotografer">Fotografer</a><a href="#" onclick="event.preventDefault();document.getElementById('kontak').scrollIntoView()">Kontak</a></nav>
-<div id="hero" class="hero"><h1>Subdivisi Dokumentasi</h1><p>RDK UGM 1448 H</p><button onclick="document.getElementById('dok').scrollIntoView({behavior:'smooth'})">Lihat dokumentasi</button></div>
-<main id="isi"></main>
-<footer id="kontak"><h2>Contact Center</h2><p>Subdivisi Dokumentasi RDK UGM 1448 H siap membantu permintaan foto, koreksi nama, atau penurunan foto.</p><a class="surat" href="mailto:subdivdokumentasirdk1448H@gmail.com">subdivdokumentasirdk1448H@gmail.com</a></footer>
-<dialog id="lihat"><img alt="" referrerpolicy="no-referrer"><button id="kiri">Sebelumnya</button> <button id="kanan">Berikutnya</button> <a class="tombol" id="unduh" target="_blank" rel="noopener">Unduh</a> <button onclick="lihat.close()">Tutup</button></dialog>
+<nav><a href="#beranda"><b>DOKUMENTASI<em>.RDK</em></b> <small>1448 H Archive</small></a>
+<div><a href="#beranda">Beranda</a><a href="#pre">Pre-RDK</a><a href="#event">Sub-Event</a><a href="#tim">Tim Kami</a><a href="#jurnal">Jurnal 30 Hari</a></div>
+<button id="bukaCari">⌕ Cari Arsip</button></nav>
+<header id="beranda"><div><h1>Capturing <em>1448 H</em></h1><p>Arsip visual resmi Subdivisi Dokumentasi RDK UGM, merawat setiap momen Ramadan.</p><a class="btn utama" href="#pre">Jelajahi Arsip →</a></div>
+<div><div class="mini" id="mini"></div><p class="tengah"><button id="mundur" aria-label="Sebelumnya">‹</button><button id="maju" aria-label="Berikutnya">›</button></p></div></header>
+<section id="pre"><h2>Pre-RDK</h2><div id="isiPre"></div></section>
+<section id="event"><h2>Sub-Event Utama</h2><div id="panggung"><div><h3 id="namaE"></h3><p>Sub-event RDK UGM 1448 H</p><button class="utama" id="lihatE">Lihat Foto →</button><p><button id="eKiri" aria-label="Event sebelumnya">‹</button> <button id="eKanan" aria-label="Event berikutnya">›</button></p></div><div class="mini" id="fotoE"></div></div><div class="saring" id="isiEvent"></div></section>
+<section id="tim"><h2>Subdivisi Dokumentasi</h2><div class="saring" id="saringTim"></div><div id="isiTim"></div></section>
+<section id="jurnal"><h2>Jurnal 30 Hari Ramadan</h2><div class="saring" id="saringHari"></div><div class="kisi" id="isiHari"></div><p class="tengah"><button id="lagiHari">Muat Lebih Banyak</button></p></section>
+<footer><p>Arsip Visual Resmi oleh Subdivisi Dokumentasi, Divisi Multimedia RDK UGM 1448 H.</p><p><a href="mailto:subdivdokumentasirdk1448H@gmail.com"><em>subdivdokumentasirdk1448H@gmail.com</em></a></p><p><a href="#pre">Pre-RDK</a> · <a href="#event">Sub-Event</a> · <a href="#tim">Tim</a></p><small>© 2026–2027 Subdivisi Dokumentasi RDK UGM 1448 H</small></footer>
+<dialog id="galeri"><button onclick="galeri.close()">Tutup</button><h2 id="judulG"></h2><div class="saring" id="agenda"></div><p id="status"></p><div class="kisi" id="foto"></div><p class="tengah"><button id="lagi">Muat Lebih Banyak (+12 Foto)</button></p></dialog>
+<dialog id="cahaya"><img alt="Foto dokumentasi" referrerpolicy="no-referrer"><p class="tengah"><button id="kiri">‹</button><span id="angka"></span><button id="kanan">›</button><a class="btn utama" id="unduh" target="_blank" rel="noopener">Unduh</a><button onclick="cahaya.close()">Tutup</button></p></dialog>
+<dialog id="cari"><input id="kata" placeholder="Misal: hari 12 tarawih" aria-label="Cari arsip"><div class="saring" id="hasil"></div><button onclick="cari.close()">Tutup</button></dialog>
 <script src="data.js"></script>
 <script>
-const isi=document.getElementById('isi'),lihat=document.getElementById('lihat');
-const el=(t,p={},...anak)=>{const e=Object.assign(document.createElement(t),p);e.append(...anak);return e};
-const hari=[...Array(30)].map((_,i)=>String(i+1).padStart(2,'0'));
-const ALBUM=[...SUB.map(n=>({n,p:'Sub Event/'+n,g:'subevent'})),...PRE.map(n=>({n,p:'Pre RDK/'+n,g:'prerdk'})),
-  ...hari.flatMap(h=>HARIAN.map(a=>({n:`Hari ${+h}: ${a}`,p:`Harian/Hari ${h}/${a}`,g:'harian',h})))];
-ALBUM.sort((a,b)=>['prerdk','harian','subevent'].indexOf(a.g)-['prerdk','harian','subevent'].indexOf(b.g));
-const kartu=a=>el('a',{className:'album',href:'#album='+encodeURIComponent(a.p),textContent:a.n});
-const kisi=x=>el('div',{className:'kisi'},...x);
-
-function beranda(){
-  const cari=el('input',{placeholder:'Cari album, misal: hari 12 tarawih',ariaLabel:'Cari album'}),hasil=el('div');
-  cari.oninput=()=>{
-    const kata=cari.value.toLowerCase().split(/\s+/).filter(Boolean);
-    const cocok=kata.length?ALBUM.filter(a=>kata.every(k=>/^\d+$/.test(k)?+a.h===+k:a.n.toLowerCase().includes(k))):[];
-    hasil.replaceChildren(kata.length?(cocok.length?kisi(cocok.map(kartu)):'Album tidak ditemukan.'):'');
-  };
-  const menu=[panel('Pre RDK','prerdk','Awal perjalanan panitia.','#6b2d98aa',ALBUM.filter(a=>a.g==='prerdk').map(kartu)),
-    panel('Harian','harian','Cerita tiga puluh hari Ramadan.','#b4610baa',hari.map(h=>el('a',{href:'#harian',textContent:'Hari '+ +h,onclick:()=>window.dipilih=h}))),
-    panel('Sub Event','subevent','Momen besar RDK.','#0f8f7faa',ALBUM.filter(a=>a.g==='subevent').map(kartu))];
-  const laman=(...x)=>el('section',{className:'laman'},...x);
-  isi.replaceChildren(
-    laman(el('h2',{textContent:'Struktur Dokumentasi'}),bagan()),
-    laman(el('h2',{id:'dok',textContent:'Dokumentasi'}),el('p',{},cari),hasil,el('div',{className:'lengkung'},...SUB.map((n,i)=>el('a',{href:'#album='+encodeURIComponent('Sub Event/'+n),textContent:n,style:`--i:${i-2.5};--j:${Math.abs(i-2.5)}`}))),...menu));
+const $=i=>document.getElementById(i);
+const el=(t,p={},...a)=>{const e=Object.assign(document.createElement(t),p);e.append(...a);return e};
+const thumb=(f,w)=>`https://drive.google.com/thumbnail?id=${f.id}&sz=w${w}`;
+const ambil=p=>fetch('/api/foto?path='+encodeURIComponent(p)).then(r=>{if(!r.ok)throw 0;return r.json()});
+let daftar=[],tampil=0,ke=0,minta=0;
+function lihat(i){ke=(i+daftar.length)%daftar.length;cahaya.querySelector('img').src=thumb(daftar[ke],1600);$('unduh').href='https://drive.google.com/uc?export=download&id='+daftar[ke].id;$('angka').textContent=`${ke+1} / ${daftar.length}`;if(!cahaya.open)cahaya.showModal()}
+$('kiri').onclick=()=>lihat(ke-1);$('kanan').onclick=()=>lihat(ke+1);
+addEventListener('keydown',e=>{if(cahaya.open&&e.key==='ArrowLeft')lihat(ke-1);if(cahaya.open&&e.key==='ArrowRight')lihat(ke+1)});
+function tambah(){daftar.slice(tampil,tampil+12).forEach((f,j)=>{const i=tampil+j;$('foto').append(el('img',{className:'thumb',src:thumb(f,500),alt:'Foto '+(i+1),loading:'lazy',referrerPolicy:'no-referrer',tabIndex:0,onclick:()=>lihat(i),onkeydown:e=>e.key==='Enter'&&lihat(i)}))});tampil+=12;$('lagi').hidden=tampil>=daftar.length}
+$('lagi').onclick=tambah;
+async function muat(path){
+  const no=++minta;daftar=[];tampil=0;$('foto').replaceChildren();$('lagi').hidden=true;$('status').textContent='Memuat foto…';
+  try{const f=await ambil(path);if(no!==minta)return;daftar=f;$('status').textContent=f.length?f.length+' foto':'Foto album ini belum diunggah.';tambah()}
+  catch{if(no===minta)$('status').textContent='Foto gagal dimuat. Coba lagi nanti.'}
 }
-function panel(judul,rute,ket,warna,kartuan){
-  const baris=el('div',{className:'geser'},...kartuan),geser=d=>el('button',{className:'panah',textContent:d<0?'‹':'›',ariaLabel:d<0?'Geser kiri':'Geser kanan',onclick:()=>baris.scrollBy({left:d*340})});
-  const p=el('section',{className:'panel'},el('div',{className:'teks'},el('h2',{textContent:judul}),el('p',{textContent:ket}),el('a',{className:'tombol',href:'#'+rute,textContent:'Lihat semua'})),el('div',{className:'gulung'},baris,geser(-1),geser(1)));
-  p.style.setProperty('--w',warna);return p;
-}
-function harian(){
-  const pilih=el('select',{ariaLabel:'Pilih hari'},...hari.map(h=>new Option('Hari ke-'+ +h,h))),hasil=el('div');
-  pilih.value=window.dipilih||'01';
-  pilih.onchange=()=>hasil.replaceChildren(kisi(ALBUM.filter(a=>a.h===pilih.value).map(kartu)));
-  isi.replaceChildren(el('h2',{textContent:'Dokumentasi Harian'}),el('p',{},pilih),hasil);pilih.onchange();
-}
-async function album(path){
-  const status=el('p',{textContent:'Memuat foto…'}),grid=kisi([]),lagi=el('button',{textContent:'Muat lagi',hidden:true});
-  isi.replaceChildren(el('h2',{textContent:path.split('/').slice(1).join(', ')}),status,grid,el('p',{},lagi));
-  try{
-    const r=await fetch('/api/foto?path='+encodeURIComponent(path));
-    if(!r.ok)throw 0;
-    const foto=await r.json();let n=0,i=0;
-    status.textContent=foto.length?foto.length+' foto':'Foto album ini belum diunggah.';
-    const url=(f,w)=>`https://drive.google.com/thumbnail?id=${f.id}&sz=w${w}`;
-    const buka=k=>{i=(k+foto.length)%foto.length;lihat.querySelector('img').src=url(foto[i],1600);
-      document.getElementById('unduh').href='https://drive.google.com/uc?export=download&id='+foto[i].id;if(!lihat.open)lihat.showModal()};
-    document.getElementById('kiri').onclick=()=>buka(i-1);document.getElementById('kanan').onclick=()=>buka(i+1);
-    lagi.onclick=()=>{foto.slice(n,n+48).forEach((f,j)=>{const k=n+j;grid.append(el('img',{className:'foto',src:url(f,500),alt:f.name,loading:'lazy',referrerPolicy:'no-referrer',tabIndex:0,onclick:()=>buka(k),onkeydown:e=>e.key==='Enter'&&buka(k)}))});n+=48;lagi.hidden=n>=foto.length};
-    lagi.onclick();
-  }catch{status.textContent='Foto gagal dimuat. Coba muat ulang halaman.'}
-}
-function daftarFoto(){
-  while(FOTOGRAFER.length<12)FOTOGRAFER.push({nama:'Nama Fotografer',peran:'Fotografer',ig:'username',foto:''});
-  return kisi(FOTOGRAFER.map(f=>el('div',{className:'album',style:f.foto?`background:linear-gradient(#0000 40%,#000d),url("${f.foto}") center/cover`:''},
-    el('div',{},f.nama,el('small',{className:'tugas',textContent:f.peran}),el('a',{href:'https://instagram.com/'+f.ig,textContent:'@'+f.ig}),
-      el('small',{className:'tugas',textContent:'Liputan: '+((f.tugas||[]).join(', ')||'belum diisi')})))));
-}
-function orang(){isi.replaceChildren(el('h2',{textContent:'Para Fotografer'}),daftarFoto())}
-function bagan(){
-  for(const [j,n] of Object.entries(TIM))while(j.startsWith('Staf')&&n.length<4)n.push(o('Nama'));
-  const kartuOrang=p=>el('div',{className:'orang'},
-    el('div',{className:'muka',textContent:p.foto?'':p.nama[0],style:p.foto?`background-image:url("${p.foto}")`:''}),
-    el('div',{},el('b',{textContent:p.nama}),el('small',{textContent:p.fakultas}),el('small',{textContent:p.kampus}),el('small',{className:'liput',textContent:'Liputan: '+((p.tugas||[]).join(', ')||'belum diisi')})));
- const entri=Object.entries(TIM);
-  const atas=entri.slice(0,2); // 2 Koordinator dibuat menyamping
-  const bawah=entri.slice(2);  // Staf di bawahnya
-  return el('section',{},
-    el('div',{className:'tingkat-atas'},...atas.map(([jabatan,orang])=>el('div',{},el('h3',{className:'judul',textContent:jabatan}),el('div',{className:'tingkat'},...orang.map(kartuOrang))))),
-    ...bawah.flatMap(([jabatan,orang])=>[el('div',{className:'garis'}),el('h3',{className:'judul',textContent:jabatan}),el('div',{className:'tingkat'},...orang.map(kartuOrang))]));
-}
-function tentang(){isi.replaceChildren(el('h2',{className:'judul',textContent:'Subdivisi Dokumentasi'}),bagan())}
-function rute(){
-  const h=location.hash.slice(1)||'beranda';lihat.close();
-  document.getElementById('hero').hidden=h!=='beranda';
-  if(h.startsWith('album='))album(decodeURIComponent(h.slice(6)));
-  else if(h==='subevent'||h==='prerdk')isi.replaceChildren(el('h2',{textContent:h==='prerdk'?'Pre RDK':'Sub Event'}),kisi(ALBUM.filter(a=>a.g===h).map(kartu)));
-  else ({harian,fotografer:orang,tentang}[h]||beranda)();
-  scrollTo(0,0);
-}
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);
-  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)e.target.animate([{opacity:0,transform:'translateY(24px)',filter:'blur(6px)'},{opacity:1,transform:'none',filter:'blur(0)'}],{duration:1600,easing:'cubic-bezier(.16,1,.3,1)'})}));
-new MutationObserver(()=>isi.querySelectorAll('h2,h3,.orang,.album,.foto,.garis').forEach(x=>{if(!x.dataset.a){x.dataset.a=1;io.observe(x)}})).observe(isi,{childList:true,subtree:true});
-const ubin=[...Array(11)].map((_,i)=>{const a=Math.PI*(1-i/10);return el('i',{className:'ubin',ariaHidden:'true',style:`left:${50+44*Math.cos(a)}%;top:${74-64*Math.sin(a)}%;animation-delay:${-i*.4}s`})});
-document.getElementById('hero').prepend(...ubin);
-fetch('/api/foto?path='+encodeURIComponent('Pre RDK/First Gathering Staf Panitia')).then(r=>r.ok?r.json():[]).then(f=>f.length&&ubin.forEach((u,i)=>u.style.backgroundImage=`url(https://drive.google.com/thumbnail?id=${f[i%f.length].id}&sz=w300)`)).catch(()=>{});
-const svg=(isiSvg,kotak,kelas,gaya='')=>{const d=el('div');d.innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${kotak}" class="${kelas}" style="${gaya}" aria-hidden="true" fill="none" stroke="#ffd200" stroke-width="1.5">${isiSvg}</svg>`;return d.firstChild};
-const lentera='<path d="M30 0v46M18 58q12-22 24 0zM16 58h28l6 26-10 24H20L10 84zM30 58v50M20 108h20l-10 14z"/><path d="M24 76q6-12 12 0v18H24z" fill="#ffd200" opacity=".7"/>';
-const hero=document.getElementById('hero');
-[['left:3%'],['left:13%;margin-top:-30px;animation-delay:-3s'],['right:13%;margin-top:-30px;animation-delay:-5s'],['right:3%;animation-delay:-2s']].forEach(([g])=>hero.append(svg(lentera,'0 0 60 124','hias',g)));
-const mahkota='<path d="M0 20h130M230 20h130M150 30l-6-22 20 12 16-18 16 18 20-12-6 22z"/><circle cx="137" cy="20" r="3"/><circle cx="223" cy="20" r="3"/>';
-new MutationObserver(()=>isi.querySelectorAll('.laman>h2').forEach(h=>h.dataset.m||(h.dataset.m=1,h.before(svg(mahkota,'0 0 360 40','pemisah'))))).observe(isi,{childList:true});
-document.getElementById('kontak').prepend(svg(mahkota,'0 0 360 40','pemisah'));
-onhashchange=rute;rute();
+function buka(judul,path){$('judulG').textContent=judul;$('agenda').replaceChildren();if(!galeri.open)galeri.showModal();muat(path)}
+function pilihan(wadah,nama,aksi){const t=nama.map((n,i)=>el('button',{textContent:n,onclick:()=>{t.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));aksi(i)}}));$(wadah).replaceChildren(...t);t[0].click()}
+function bukaHari(h){$('judulG').textContent='Hari '+h;galeri.showModal();pilihan('agenda',HARIAN,i=>muat(`Harian/Hari ${String(h).padStart(2,'0')}/${HARIAN[i]}`))}
+const kartu=(n,f,k='event')=>el('button',{className:'kartu '+k,onclick:f},n);
+$('isiPre').append(...PRE.map(n=>kartu(n,()=>buka(n,'Pre RDK/'+n),'event lebar')));
+const warna=['#155e75','#7c2d12','#14532d','#4c1d95','#713f12','#701a3b'],simpan={};
+let ev=0;
+function panggung(i){ev=(i+SUB.length)%SUB.length;const n=SUB[ev],path='Sub Event/'+n;
+  $('panggung').style.setProperty('--w',warna[ev%6]);$('namaE').textContent=n;$('lihatE').onclick=()=>buka(n,path);
+  const isi=f=>{if(SUB[ev]!==n)return;$('fotoE').replaceChildren(...[0,1,2].map(j=>el('button',{ariaLabel:'Buka '+n,style:f[j]?`background-image:url(${thumb(f[j],600)})`:'',onclick:()=>buka(n,path)})))};
+  isi(simpan[n]||[]);if(!simpan[n])ambil(path).then(f=>isi(simpan[n]=f)).catch(()=>{});
+  [...$('isiEvent').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===ev));}
+$('isiEvent').append(...SUB.map((n,i)=>el('button',{textContent:n,onclick:()=>panggung(i)})));
+$('eKiri').onclick=()=>panggung(ev-1);$('eKanan').onclick=()=>panggung(ev+1);panggung(0);
+const contoh=['Alya Rahmawati','Bagas Pratama','Citra Lestari','Dimas Nugroho','Eka Putri','Fajar Hidayat','Gita Anjani','Hanif Ramadhan','Intan Permata','Joko Saputra','Kirana Dewi','Lukman Hakim','Maya Safitri','Naufal Akbar'];
+const fak=['Fakultas Teknik','Fakultas Ilmu Budaya','Fakultas Hukum','Fakultas Biologi','FISIPOL','FMIPA','Fakultas Psikologi'];
+let n=0;
+const tim=['Koordinator Divisi','Koordinator Subdivisi','Videografi','Fotografi','Manajemen'].flatMap((g,gi)=>{
+  const [jabatan,isi]=Object.entries(TIM).find(([k])=>k.includes(g));
+  while(gi>1&&isi.length<4)isi.push(o('Nama'));
+  return isi.map(p=>{const palsu=/^(Nama|Foto \d|Video \d|Aset \d)/.test(p.nama),i=n++;return{...p,jabatan,g:gi<2?1:gi,nama:palsu?contoh[i%14]+' (contoh)':p.nama,fakultas:/^Fakultas( \.+)?$/.test(p.fakultas)?fak[i%7]:p.fakultas}})});
+const kartuTim=p=>el('article',{className:'kartu orang'+(p.g===1?' pimpin':'')},
+  el('div',{className:'muka',textContent:p.foto?'':p.nama[0],style:p.foto?`background-image:url("${p.foto}")`:''}),el('h3',{textContent:p.nama}),el('div',{textContent:p.jabatan}),el('div',{textContent:p.fakultas}),el('small',{className:'hari',textContent:'Penugasan: '+((p.tugas||[]).join(', ')||'belum diisi')}));
+pilihan('saringTim',['Semua (14)','Pimpinan (2)','Videografi (4)','Fotografi (4)','Manajemen Aset Digital (4)'],s=>{
+  const pilih=tim.filter(p=>!s||p.g===s);
+  $('isiTim').replaceChildren(...[...new Set(pilih.map(p=>p.jabatan))].map(jb=>el('div',{className:'grup'+(jb.startsWith('Koordinator')?' koor':'')},el('h3',{className:'jabatan',textContent:jb}),el('div',{className:'tingkat'},...pilih.filter(p=>p.jabatan===jb).map(kartuTim)))));
+});
+let rentang=[1,30],batas=8;
+function hariIni(){const [a,b]=rentang;const h=[...Array(b-a+1)].map((_,i)=>a+i);
+  $('isiHari').replaceChildren(...h.slice(0,batas).map(d=>kartu(el('div',{},el('span',{className:'hari',textContent:'Day '+String(d).padStart(2,'0')})),()=>bukaHari(d))));$('lagiHari').hidden=batas>=h.length}
+pilihan('saringHari',['Semua (30)','Minggu 1','Minggu 2','Minggu 3','Minggu 4','Malam Akhir'],i=>{rentang=[[1,30],[1,7],[8,14],[15,21],[22,28],[29,30]][i];batas=8;hariIni()});
+$('lagiHari').onclick=()=>{batas+=8;hariIni()};
+const arsip=[...PRE.map(x=>[x,()=>buka(x,'Pre RDK/'+x)]),...SUB.map(x=>[x,()=>buka(x,'Sub Event/'+x)]),...[...Array(30)].flatMap((_,i)=>HARIAN.map(a=>[`Hari ${i+1}: ${a}`,()=>buka(`Hari ${i+1}: ${a}`,`Harian/Hari ${String(i+1).padStart(2,'0')}/${a}`)]))];
+$('bukaCari').onclick=()=>{cari.showModal();$('kata').focus()};
+$('kata').oninput=()=>{const k=$('kata').value.toLowerCase().split(/\s+/).filter(Boolean);
+  const c=k.length?arsip.filter(([x])=>k.every(w=>/^\d+$/.test(w)?x.startsWith(`Hari ${+w}:`):x.toLowerCase().includes(w))).slice(0,24):[];
+  $('hasil').replaceChildren(...c.map(([x,f])=>el('button',{textContent:x,onclick:()=>{cari.close();f()}})));if(k.length&&!c.length)$('hasil').textContent='Arsip tidak ditemukan.'};
+let sorot=[],geser=0;
+function slide(){const grad=['#4c1d95','#6d28d9','#3b0764'];
+  $('mini').replaceChildren(...[0,1,2].map(j=>{const f=sorot[(geser+j)%sorot.length];return el('button',{ariaLabel:'Foto sorotan',style:f?`background-image:url(${thumb(f,600)})`:`background:linear-gradient(160deg,${grad[(geser+j)%3]},#140f20)`,onclick:()=>{if(f){daftar=sorot;lihat((geser+j)%sorot.length)}}})}));
+  beranda.style.background=`linear-gradient(90deg,#0b0812 20%,#2e1065cc),${sorot.length?`url(${thumb(sorot[geser%sorot.length],1600)}) center/cover`:'#0b0812'}`}
+$('mundur').onclick=()=>{geser=(geser+Math.max(sorot.length,3)-1)%Math.max(sorot.length,3);slide()};
+$('maju').onclick=()=>{geser=(geser+1)%Math.max(sorot.length,3);slide()};
+slide();ambil('Pre RDK/'+PRE[0]).then(f=>{sorot=f.slice(0,8);slide()}).catch(()=>{});
+for(let i=0;i<2;i++)document.body.append(el('i',{className:'orb',style:`left:${i*60}vw;top:${i*50}vh;${i?'background:#eab308;opacity:.1':''}`}));
+for(let i=0;i<14;i++)$('beranda').append(el('span',{className:'bintang',textContent:'✦',ariaHidden:'true',style:`position:absolute;z-index:0;left:${Math.random()*95}%;top:${Math.random()*90}%;animation-delay:${-i}s`}));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)e.target.animate([{opacity:0,translate:'0 30px'},{opacity:1,translate:'0 0'}],{duration:1200,easing:'ease-out'})}));
+document.querySelectorAll('section h2,.kartu').forEach(x=>io.observe(x));
 </script>
 </body>
 </html>
