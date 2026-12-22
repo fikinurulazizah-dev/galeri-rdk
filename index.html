@@ -196,6 +196,26 @@ section{padding:32px 4vw}
 footer{padding:28px 4vw}
 .alat{right:8px;bottom:8px}.alat button{width:40px;height:40px;font-size:1rem}
 }
+
+@media(max-width:700px){
+body{font-size:12.5px}h1{font-size:2.4rem}h1 .sub{font-size:.9rem}h2{font-size:1.9rem}
+.bintang,.kartu::after,header::after,.alat{display:none}
+header .mini{height:210px}header .mini button,header .mini button:nth-child(2){width:128px;height:175px;top:14px;margin-left:-64px;border-width:1px;border-radius:14px;box-shadow:0 0 16px #b84dff88}
+section{padding:26px 5vw}
+#isiPre{gap:10px}#isiPre .lebar,#isiPre .lebar+.lebar{rotate:none;animation:none;outline:0;width:44vw;min-height:120px;margin:0;border-width:1px;border-radius:14px;font-size:.9rem}
+#panggung{box-shadow:none;padding:14px}#namaE{font-size:1.15rem}#panggung .mini button,#panggung .mini button:first-child{height:100px;box-shadow:none}
+#isiTim .grup .orang,#isiTim .koor .orang{animation:none;box-shadow:none;border-width:1px;border-radius:14px;text-align:center;font-size:.72rem}
+#isiTim .grup:not(.koor) .orang{flex-basis:31vw}
+#isiTim .grup .muka{width:54px;height:54px;border-radius:50%;margin:0 auto 6px;font-size:1.2rem}#isiTim h3{font-size:.85rem;font-family:Manrope,sans-serif}
+#isiHari{gap:5px}#isiHari .kartu{flex-basis:calc((100% - 30px)/7);aspect-ratio:1;min-height:0;outline:0;border-radius:10px;padding:0;font:700 .7rem Manrope,sans-serif}
+#isiHari .kartu::before{display:none}#isiHari .hari{font-size:.65rem}
+.saring button,#lagiHari{padding:5px 11px;font-size:.75rem}
+footer{margin:0 4vw 16px}footer::before{font-size:1.6rem}
+.samping{display:block;margin:10px 5vw 20px;text-align:center}
+.samping .kotak{border:1px solid #c77dff55;border-radius:18px;padding:14px;margin-bottom:10px;background:#ffffff08}
+.samping h3{font-size:1.7rem;margin:0}.samping .kalender{max-width:320px;margin:10px auto}
+.samping strong{display:block;font-size:1.8rem;color:var(--emas)}
+.samping .piringan,.samping .sabit,.samping .menu{display:none}}
 </style>
 </head>
 <body>
@@ -244,7 +264,7 @@ function panggung(i){ev=(i+SUB.length)%SUB.length;const n=SUB[ev],path='Sub Even
 $('isiEvent').append(...SUB.map((n,i)=>el('button',{textContent:n,onclick:()=>panggung(i)})));
 $('eKiri').onclick=()=>panggung(ev-1);$('eKanan').onclick=()=>panggung(ev+1);panggung(0);
 [...$('isiPre').children].forEach((k,i)=>{
-  k.append(el('span',{className:'ajakan',textContent:'👆 Klik untuk lihat foto'}));
+  
   ambil('Pre RDK/'+PRE[i]).then(f=>{if(f.length)k.style.background=`linear-gradient(transparent 35%,#0b0812ee),url(${thumb(f[0],600)}) center/cover`}).catch(()=>{});
 });
 const contoh=['Alya Rahmawati','Bagas Pratama','Citra Lestari','Dimas Nugroho','Eka Putri','Fajar Hidayat','Gita Anjani','Hanif Ramadhan','Intan Permata','Joko Saputra','Kirana Dewi','Lukman Hakim','Maya Safitri','Naufal Akbar'];
@@ -307,6 +327,7 @@ document.body.append(el('aside',{className:'samping'},
   el('div',{className:'kotak'},el('div',{className:'piringan',textContent:'♪'}),el('button',{id:'putarSamping',textContent:'Putar musik',onclick:()=>tMusik.click()})),
   el('div',{className:'kotak menu'},...[['📷 Pre-RDK','#pre'],['✨ Sub-Event','#event'],['👥 Tim Kami','#tim'],['🌙 Jurnal','#jurnal']].map(([t,h])=>el('a',{textContent:t,href:h})))),kal,el('div',{className:'alat'},el('button',{textContent:'🗓',ariaLabel:'Buka kalender Ramadan',onclick:()=>kal.showModal()}),tMusik));
 addEventListener('pointerdown',e=>{if(!gerak||!e.target.closest('button,a'))return;const r=el('i',{className:'riak',style:`left:${e.clientX}px;top:${e.clientY}px`});(e.target.closest('dialog')||document.body).append(r);r.animate([{scale:1,opacity:1},{scale:5,opacity:0}],600).onfinish=()=>r.remove()});
+document.querySelector('footer').before(document.querySelector('.samping'));
 </script>
 </body>
 </html>
