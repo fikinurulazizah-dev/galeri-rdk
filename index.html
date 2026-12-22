@@ -82,6 +82,22 @@ footer::before{content:"Simpan Kenangannya";display:block;font:italic 600 clamp(
 #isiTim .koor .orang{flex-basis:260px}
 @media(max-width:900px){.grup,.grup.koor{grid-column:span 6}#isiTim .koor .orang{flex-basis:220px}}
 @media(min-width:601px) and (max-width:900px){#isiTim .grup:not(.koor) .orang{flex-basis:calc(25% - 12px)}}
+
+.mini button{animation:ayun 6s ease-in-out infinite alternate,muncul 1s ease}
+.mini button:nth-child(2){animation-delay:-2s,0s}.mini button:nth-child(3){animation-delay:-4s,0s}
+#isiPre .lebar,#isiTim .koor .orang{animation:ayun 5s ease-in-out infinite alternate}
+#isiPre .lebar+.lebar{animation-delay:-2.5s}
+@keyframes ayun{from{transform:translateY(-7px)}to{transform:translateY(7px)}}
+@keyframes muncul{from{opacity:0;filter:blur(10px)}}
+h1,h2{animation:napas 4s ease-in-out infinite alternate}
+@keyframes napas{to{text-shadow:0 0 22px #fde047,0 0 70px #9333ea}}
+header>div:first-child::before{animation:orbit 12s ease-in-out infinite alternate}
+@keyframes orbit{to{rotate:8deg;scale:1.05}}
+#isiHari .kartu::before{animation:putar 9s linear infinite}
+@keyframes putar{to{rotate:360deg}}
+.kartu,.mini button{position:relative;overflow:hidden}
+.kartu::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 42%,#fff3 50%,transparent 58%) 200% 0/300% 100%;animation:sapu 6s infinite}
+@keyframes sapu{55%,100%{background-position:-100% 0}}
 </style>
 </head>
 <body>
@@ -158,11 +174,14 @@ function slide(){const grad=['#4c1d95','#6d28d9','#3b0764'];
   beranda.style.background=`linear-gradient(90deg,#0b0812 20%,#2e1065cc),${sorot.length?`url(${thumb(sorot[geser%sorot.length],1600)}) center/cover`:'#0b0812'}`}
 $('mundur').onclick=()=>{geser=(geser+Math.max(sorot.length,3)-1)%Math.max(sorot.length,3);slide()};
 $('maju').onclick=()=>{geser=(geser+1)%Math.max(sorot.length,3);slide()};
-slide();ambil('Pre RDK/'+PRE[0]).then(f=>{sorot=f.slice(0,8);slide()}).catch(()=>{});
+slide();ambil('Sorotan').then(f=>f.length?f:ambil('Pre RDK/'+PRE[0])).then(f=>{sorot=f.slice(0,8);slide()}).catch(()=>{});
 for(let i=0;i<2;i++)document.body.append(el('i',{className:'orb',style:`left:${i*60}vw;top:${i*50}vh;${i?'background:#eab308;opacity:.1':''}`}));
 for(let i=0;i<14;i++)$('beranda').append(el('span',{className:'bintang',textContent:'✦',ariaHidden:'true',style:`position:absolute;z-index:0;left:${Math.random()*95}%;top:${Math.random()*90}%;animation-delay:${-i}s`}));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)e.target.animate([{opacity:0,translate:'0 30px'},{opacity:1,translate:'0 0'}],{duration:1200,easing:'ease-out'})}));
 document.querySelectorAll('section h2,.kartu').forEach(x=>io.observe(x));
+const gerak=!matchMedia('(prefers-reduced-motion:reduce)').matches,bebas=()=>gerak&&!document.querySelector('dialog[open]')&&!document.hidden;
+setInterval(()=>bebas()&&!document.querySelector('header:hover')&&$('maju').click(),5000);
+setInterval(()=>bebas()&&!$('event').matches(':hover')&&panggung(ev+1),7000);
 </script>
 </body>
 </html>
