@@ -159,13 +159,24 @@ header .mini button:hover{z-index:4;scale:1.05}
 
 header .mini{height:500px}
 header .mini button,header .mini button:nth-child(2){width:min(300px,68%);height:430px;margin-left:calc(min(300px,68%)/-2)}
+
+#isiHari{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+#isiHari .kartu{flex:0 0 calc((100% - 60px)/7);min-width:0;padding:6px;font-size:clamp(.8rem,1.2vw,1.15rem)}
+@media(max-width:700px){#isiHari .kartu{flex-basis:calc((100% - 30px)/4)}}
+
+header{isolation:isolate;background:radial-gradient(ellipse at 50% -10%,#b84dff88,transparent 55%),radial-gradient(ellipse at 80% 60%,#7c2ee666,transparent 45%),#07040d;border-bottom:2px solid #c77dff;box-shadow:0 8px 40px #b84dff77}
+header::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' fill='none' stroke='%23d6a8ff' stroke-width='.8'%3E%3Cpath d='M35 35h50v50H35zM60 25l35 35-35 35-35-35zM0 60h25M95 60h25M60 0v25M60 95v25'/%3E%3Ccircle cx='60' cy='60' r='12'/%3E%3Ccircle cx='0' cy='0' r='22'/%3E%3Ccircle cx='120' cy='0' r='22'/%3E%3Ccircle cx='0' cy='120' r='22'/%3E%3Ccircle cx='120' cy='120' r='22'/%3E%3C/svg%3E");opacity:.22;-webkit-mask-image:radial-gradient(ellipse at center,#0003 15%,#000 80%);mask-image:radial-gradient(ellipse at center,#0003 15%,#000 80%)}
+header::after{content:"";position:absolute;z-index:-1;pointer-events:none;left:50%;bottom:0;translate:-50% 0;width:min(820px,92%);height:88%;border:1px solid #c77dff88;border-bottom:0;border-radius:999px 999px 0 0;box-shadow:0 0 30px #b84dff66,inset 0 0 70px #b84dff33,0 0 0 14px #b84dff14;animation:denyutLengkung 5s ease-in-out infinite alternate}
+@keyframes denyutLengkung{to{box-shadow:0 0 55px #b84dffaa,inset 0 0 110px #b84dff55,0 0 0 18px #b84dff1f}}
+header h1,header h1 em{text-shadow:0 0 14px #d6a8ffaa,0 0 46px #b84dff;animation:none}
+header .mini button{box-shadow:0 0 36px #b84dffcc,0 18px 40px #000c}
 </style>
 </head>
 <body>
 <nav><a href="#beranda"><b>DOKUMENTASI<em>.RDK</em></b> <small>1448 H Archive</small></a>
 <div><a href="#beranda">Beranda</a><a href="#pre">Pre-RDK</a><a href="#event">Sub-Event</a><a href="#tim">Tim Kami</a><a href="#jurnal">Jurnal 30 Hari</a></div>
 <button id="bukaCari">⌕ Cari Arsip</button></nav>
-<header id="beranda"><div><h1><em>Lensa Dokumentasi</em><span class="sub">RDK UGM 1448 H</span></h1><p>Halo! Kami Subdivisi Dokumentasi, bagian dari Panitia RDK UGM 1448 Hijriah. Lewat lensa, kami menyimpan setiap senyum, doa, dan kebersamaan Ramadhan Di Kampus agar bisa kamu kenang lagi.</p><a class="btn utama" href="#pre">Jelajahi Arsip →</a></div>
+<header id="beranda"><div><h1><em>Lens Documentation</em><span class="sub">RDK UGM 1448 H</span></h1><p>Halo! Kami Subdivisi Dokumentasi. Lewat lensa, kami menyimpan setiap senyum, doa, dan kebersamaan Ramadhan di Kampus agar bisa kamu kenang lagi.</p><a class="btn utama" href="#pre">Jelajahi Arsip →</a></div>
 <div><div class="mini" id="mini"></div><p class="tengah"><button id="mundur" aria-label="Sebelumnya">‹</button><button id="maju" aria-label="Berikutnya">›</button></p></div></header>
 <section id="pre"><h2>Pre-RDK</h2><div id="isiPre"></div></section>
 <section id="event"><h2>Sub-Event Utama</h2><div id="panggung"><div><h3 id="namaE"></h3><p>Sub-event RDK UGM 1448 H</p><button class="utama" id="lihatE">Lihat Foto →</button><p><button id="eKiri" aria-label="Event sebelumnya">‹</button> <button id="eKanan" aria-label="Event berikutnya">›</button></p></div><div class="mini" id="fotoE"></div></div><div class="saring" id="isiEvent"></div></section>
@@ -220,11 +231,11 @@ pilihan('saringTim',['Semua (14)','Pimpinan (2)','Videografi (4)','Fotografi (4)
   $('isiTim').replaceChildren(...[...new Set(pilih.map(p=>p.jabatan))].map(jb=>el('div',{className:'grup'+(jb.startsWith('Koordinator')?' koor':'')},el('h3',{className:'jabatan',textContent:jb}),el('div',{className:'tingkat'},...pilih.filter(p=>p.jabatan===jb).map(kartuTim)))));
   if(!s){const g=el('div',{className:'sambung'});g.innerHTML='<svg viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path d="M25 0V20H75V0M50 20V60M16.7 60V40H83.3V60"/></svg>';$('isiTim').querySelectorAll('.koor')[1].after(g)}
 });
-let rentang=[1,30],batas=8;
+let rentang=[1,30],batas=7;
 function hariIni(){const [a,b]=rentang;const h=[...Array(b-a+1)].map((_,i)=>a+i);
   $('isiHari').replaceChildren(...h.slice(0,batas).map(d=>kartu(el('div',{},el('span',{className:'hari',textContent:'Day '+String(d).padStart(2,'0')})),()=>bukaHari(d))));$('lagiHari').hidden=batas>=h.length}
-pilihan('saringHari',['Semua (30)','Minggu 1','Minggu 2','Minggu 3','Minggu 4','Malam Akhir'],i=>{rentang=[[1,30],[1,7],[8,14],[15,21],[22,28],[29,30]][i];batas=8;hariIni()});
-$('lagiHari').onclick=()=>{batas+=8;hariIni()};
+pilihan('saringHari',['Semua (30)','Minggu 1','Minggu 2','Minggu 3','Minggu 4','Malam Akhir'],i=>{rentang=[[1,30],[1,7],[8,14],[15,21],[22,28],[29,30]][i];batas=7;hariIni()});
+$('lagiHari').onclick=()=>{batas+=7;hariIni()};
 const arsip=[...PRE.map(x=>[x,()=>buka(x,'Pre RDK/'+x)]),...SUB.map(x=>[x,()=>buka(x,'Sub Event/'+x)]),...[...Array(30)].flatMap((_,i)=>HARIAN.map(a=>[`Hari ${i+1}: ${a}`,()=>buka(`Hari ${i+1}: ${a}`,`Harian/Hari ${String(i+1).padStart(2,'0')}/${a}`)]))];
 $('bukaCari').onclick=()=>{cari.showModal();$('kata').focus()};
 $('kata').oninput=()=>{const k=$('kata').value.toLowerCase().split(/\s+/).filter(Boolean);
