@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dokumentasi RDK UGM 1448 H</title>
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,700;1,600&family=Manrope:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Great+Vibes&family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,700;1,600&family=Manrope:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0b0812;--panel:#140f20;--ungu:#9333ea;--emas:#fde047}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -117,6 +117,19 @@ dialog[open]{animation:buka .5s cubic-bezier(.16,1,.3,1)}
 @keyframes buka{from{opacity:0;transform:translateY(24px) scale(.96)}}
 button,.btn{transition:scale .3s,box-shadow .3s}button:active,.btn:active{scale:.95}
 .riak{position:fixed;z-index:9;width:16px;height:16px;margin:-8px;border:1px solid var(--emas);border-radius:50%;pointer-events:none}
+
+#namaE{font-family:Marcellus,serif;font-size:clamp(1.8rem,3.6vw,2.9rem);line-height:1.2;letter-spacing:.02em;color:#fff6d6;text-shadow:0 2px 12px #000,0 0 18px #9333ea;animation:none}
+#isiEvent button{font-family:Marcellus,serif;font-size:1rem}
+.samping{display:none}
+@media(min-width:1200px){
+body{padding-right:230px}
+.samping{display:block;position:fixed;top:0;right:0;bottom:0;width:230px;z-index:6;overflow-y:auto;padding:18px 14px 90px;text-align:center;background:linear-gradient(#1d1035,#0b0812);border-left:1px solid var(--emas);box-shadow:-6px 0 30px #9333ea66}
+.samping h3{font:400 2.2rem 'Great Vibes',cursive;color:var(--emas);margin:0}
+.samping .kalender{gap:5px;margin:12px 0}
+.samping .kalender button{padding:5px 0;font-size:.85rem;border-radius:10px}
+.samping .kalender small{font-size:.55rem}
+.alat{right:90px}.alat button:first-child{display:none}
+.gantung+.gantung{right:246px}}
 </style>
 </head>
 <body>
@@ -206,8 +219,9 @@ const gambar=(isi,gaya)=>{const d=el('div');d.innerHTML=`<svg class="gantung" st
 const lampu='<path d="M22 0v110M12 120q10-20 20 0zM10 120h24l5 28-9 26H14L5 148zM22 120v54M14 174h16l-8 14z"/>',bulan='<path d="M22 0v80M28 82a24 24 0 1 0 12 36a19 19 0 0 1-12-36zM22 140v22l-5 10 5 10 5-10-5-10"/>';
 gambar(lampu,'left:14px');gambar(bulan,'right:14px;animation-delay:-3s');
 const AWAL=new Date(2027,1,8); // perkiraan 1 Ramadan 1448 H
+const kisiKal=()=>el('div',{className:'kalender'},...[...Array(30)].map((_,i)=>{const t=new Date(AWAL);t.setDate(t.getDate()+i);return el('button',{ariaLabel:'Hari '+(i+1),onclick:()=>{kal.close();bukaHari(i+1)}},String(i+1),el('small',{textContent:t.toLocaleDateString('id-ID',{day:'numeric',month:'short'})}))}));
 const kal=el('dialog',{},el('h2',{textContent:'Kalender Ramadan'}),el('p',{textContent:'1448 H. Tanggal Masehi masih perkiraan, menunggu sidang isbat.'}),
-  el('div',{className:'kalender'},...[...Array(30)].map((_,i)=>{const t=new Date(AWAL);t.setDate(t.getDate()+i);return el('button',{onclick:()=>{kal.close();bukaHari(i+1)}},String(i+1),el('small',{textContent:t.toLocaleDateString('id-ID',{day:'numeric',month:'short'})}))})),el('button',{textContent:'Tutup',onclick:()=>kal.close()}));
+  kisiKal(),el('button',{textContent:'Tutup',onclick:()=>kal.close()}));
 // musik: unggah file "musik.mp3" sejajar index.html; kalau tidak ada, dipakai nada lembut
 const lagu=new Audio('musik.mp3');lagu.loop=true;lagu.volume=.35;let ctx,main=false;
 function nada(){ctx=new AudioContext();const v=ctx.createGain();v.gain.value=.025;v.connect(ctx.destination);[220,277.18,329.63,440].forEach((f,i)=>{const o=ctx.createOscillator(),g=ctx.createGain(),l=ctx.createOscillator(),d=ctx.createGain();o.frequency.value=f;g.gain.value=.5;l.frequency.value=.06+i*.03;d.gain.value=.45;l.connect(d).connect(g.gain);o.connect(g).connect(v);o.start();l.start()})}
@@ -215,7 +229,7 @@ const tMusik=el('button',{textContent:'♪',ariaLabel:'Putar atau hentikan musik
   if(!main){lagu.pause();ctx?.suspend();return}
   if(ctx){ctx.resume();return}
   try{await lagu.play()}catch{if(main)nada()}}});
-document.body.append(kal,el('div',{className:'alat'},el('button',{textContent:'🗓',ariaLabel:'Buka kalender Ramadan',onclick:()=>kal.showModal()}),tMusik));
+document.body.append(el('aside',{className:'samping'},el('h3',{textContent:'Kalender'}),el('small',{textContent:'Ramadan 1448 H (perkiraan)'}),kisiKal(),el('small',{textContent:'Klik tanggal untuk melihat dokumentasi.'})),kal,el('div',{className:'alat'},el('button',{textContent:'🗓',ariaLabel:'Buka kalender Ramadan',onclick:()=>kal.showModal()}),tMusik));
 addEventListener('pointerdown',e=>{if(!gerak||!e.target.closest('button,a'))return;const r=el('i',{className:'riak',style:`left:${e.clientX}px;top:${e.clientY}px`});(e.target.closest('dialog')||document.body).append(r);r.animate([{scale:1,opacity:1},{scale:5,opacity:0}],600).onfinish=()=>r.remove()});
 </script>
 </body>
