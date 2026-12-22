@@ -170,6 +170,10 @@ header::after{content:"";position:absolute;z-index:-1;pointer-events:none;left:5
 @keyframes denyutLengkung{to{box-shadow:0 0 55px #b84dffaa,inset 0 0 110px #b84dff55,0 0 0 18px #b84dff1f}}
 header h1,header h1 em{text-shadow:0 0 14px #d6a8ffaa,0 0 46px #b84dff;animation:none}
 header .mini button{box-shadow:0 0 36px #b84dffcc,0 18px 40px #000c}
+
+#isiPre .lebar{flex-direction:column;justify-content:flex-end;align-items:center;gap:12px;padding:20px 14px;cursor:pointer;text-shadow:0 2px 10px #000}
+.ajakan{font:700 .85rem Manrope,sans-serif;text-shadow:none;color:#1b1030;background:var(--emas);border-radius:99px;padding:7px 14px;animation:ajak 1.6s ease-in-out infinite}
+@keyframes ajak{50%{transform:scale(1.08);box-shadow:0 0 22px var(--emas)}}
 </style>
 </head>
 <body>
@@ -183,7 +187,7 @@ header .mini button{box-shadow:0 0 36px #b84dffcc,0 18px 40px #000c}
 <section id="tim"><h2>Subdivisi Dokumentasi</h2><div class="saring" id="saringTim"></div><div id="isiTim"></div></section>
 <section id="jurnal"><h2>Jurnal 30 Hari Ramadan</h2><div class="saring" id="saringHari"></div><div class="kisi" id="isiHari"></div><p class="tengah"><button id="lagiHari">Muat Lebih Banyak</button></p></section>
 <footer><p>Arsip Visual Resmi oleh Subdivisi Dokumentasi, Divisi Multimedia RDK UGM 1448 H.</p><p><a href="mailto:subdivdokumentasirdk1448H@gmail.com"><em>subdivdokumentasirdk1448H@gmail.com</em></a></p><p><a href="#pre">Pre-RDK</a> · <a href="#event">Sub-Event</a> · <a href="#tim">Tim</a></p><small>© 2026–2027 Subdivisi Dokumentasi RDK UGM 1448 H</small></footer>
-<dialog id="galeri"><button onclick="galeri.close()">Tutup</button><h2 id="judulG"></h2><div class="saring" id="agenda"></div><p id="status"></p><div class="kisi" id="foto"></div><p class="tengah"><button id="lagi">Muat Lebih Banyak (+12 Foto)</button></p></dialog>
+<dialog id="galeri"><button onclick="galeri.close()">Tutup</button><h2 id="judulG"></h2><div class="saring" id="agenda"></div><p id="status"></p><div class="kisi" id="foto"></div><p class="tengah"><button id="lagi" hidden></button></p></dialog>
 <dialog id="cahaya"><img alt="Foto dokumentasi" referrerpolicy="no-referrer"><p class="tengah"><button id="kiri">‹</button><span id="angka"></span><button id="kanan">›</button><a class="btn utama" id="unduh" target="_blank" rel="noopener">Unduh</a><button onclick="cahaya.close()">Tutup</button></p></dialog>
 <dialog id="cari"><input id="kata" placeholder="Misal: hari 12 tarawih" aria-label="Cari arsip"><div class="saring" id="hasil"></div><button onclick="cari.close()">Tutup</button></dialog>
 <script src="data.js"></script>
@@ -196,7 +200,7 @@ let daftar=[],tampil=0,ke=0,minta=0;
 function lihat(i){ke=(i+daftar.length)%daftar.length;cahaya.querySelector('img').src=thumb(daftar[ke],1600);$('unduh').href='https://drive.google.com/uc?export=download&id='+daftar[ke].id;$('angka').textContent=`${ke+1} / ${daftar.length}`;if(!cahaya.open)cahaya.showModal()}
 $('kiri').onclick=()=>lihat(ke-1);$('kanan').onclick=()=>lihat(ke+1);
 addEventListener('keydown',e=>{if(cahaya.open&&e.key==='ArrowLeft')lihat(ke-1);if(cahaya.open&&e.key==='ArrowRight')lihat(ke+1)});
-function tambah(){daftar.slice(tampil,tampil+12).forEach((f,j)=>{const i=tampil+j;$('foto').append(el('img',{className:'thumb',src:thumb(f,500),alt:'Foto '+(i+1),loading:'lazy',referrerPolicy:'no-referrer',tabIndex:0,onclick:()=>lihat(i),onkeydown:e=>e.key==='Enter'&&lihat(i)}))});tampil+=12;$('lagi').hidden=tampil>=daftar.length}
+function tambah(){daftar.slice(tampil).forEach((f,j)=>{const i=tampil+j;$('foto').append(el('img',{className:'thumb',src:thumb(f,500),alt:'Foto '+(i+1),loading:'lazy',referrerPolicy:'no-referrer',tabIndex:0,onclick:()=>lihat(i),onkeydown:e=>e.key==='Enter'&&lihat(i)}))});tampil=daftar.length;$('lagi').hidden=true}
 $('lagi').onclick=tambah;
 async function muat(path){
   const no=++minta;daftar=[];tampil=0;$('foto').replaceChildren();$('lagi').hidden=true;$('status').textContent='Memuat foto…';
@@ -217,6 +221,10 @@ function panggung(i){ev=(i+SUB.length)%SUB.length;const n=SUB[ev],path='Sub Even
   [...$('isiEvent').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===ev));}
 $('isiEvent').append(...SUB.map((n,i)=>el('button',{textContent:n,onclick:()=>panggung(i)})));
 $('eKiri').onclick=()=>panggung(ev-1);$('eKanan').onclick=()=>panggung(ev+1);panggung(0);
+[...$('isiPre').children].forEach((k,i)=>{
+  k.append(el('span',{className:'ajakan',textContent:'👆 Klik untuk lihat foto'}));
+  ambil('Pre RDK/'+PRE[i]).then(f=>{if(f.length)k.style.background=`linear-gradient(transparent 35%,#0b0812ee),url(${thumb(f[0],600)}) center/cover`}).catch(()=>{});
+});
 const contoh=['Alya Rahmawati','Bagas Pratama','Citra Lestari','Dimas Nugroho','Eka Putri','Fajar Hidayat','Gita Anjani','Hanif Ramadhan','Intan Permata','Joko Saputra','Kirana Dewi','Lukman Hakim','Maya Safitri','Naufal Akbar'];
 const fak=['Fakultas Teknik','Fakultas Ilmu Budaya','Fakultas Hukum','Fakultas Biologi','FISIPOL','FMIPA','Fakultas Psikologi'];
 let n=0;
@@ -226,7 +234,7 @@ const tim=['Koordinator Divisi','Koordinator Subdivisi','Videografi','Fotografi'
   return isi.map(p=>{const palsu=/^(Nama|Foto \d|Video \d|Aset \d)/.test(p.nama),i=n++;return{...p,jabatan,g:gi<2?1:gi,nama:palsu?contoh[i%14]+' (contoh)':p.nama,fakultas:/^Fakultas( \.+)?$/.test(p.fakultas)?fak[i%7]:p.fakultas}})});
 const kartuTim=p=>el('article',{className:'kartu orang'+(p.g===1?' pimpin':'')},
   el('div',{className:'muka',textContent:p.foto?'':p.nama[0],style:p.foto?`background-image:url("${p.foto}")`:''}),el('h3',{textContent:p.nama}),el('div',{textContent:p.jabatan}),el('div',{textContent:p.fakultas}),el('small',{className:'hari',textContent:'Penugasan: '+((p.tugas||[]).join(', ')||'belum diisi')}));
-pilihan('saringTim',['Semua (14)','Pimpinan (2)','Videografi (4)','Fotografi (4)','Manajemen Aset Digital (4)'],s=>{
+pilihan('saringTim',['Semua (14)','Koor (2)','Videografi (4)','Fotografi (4)','Manajemen Aset Digital (4)'],s=>{
   const pilih=tim.filter(p=>!s||p.g===s);
   $('isiTim').replaceChildren(...[...new Set(pilih.map(p=>p.jabatan))].map(jb=>el('div',{className:'grup'+(jb.startsWith('Koordinator')?' koor':'')},el('h3',{className:'jabatan',textContent:jb}),el('div',{className:'tingkat'},...pilih.filter(p=>p.jabatan===jb).map(kartuTim)))));
   if(!s){const g=el('div',{className:'sambung'});g.innerHTML='<svg viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path d="M25 0V20H75V0M50 20V60M16.7 60V40H83.3V60"/></svg>';$('isiTim').querySelectorAll('.koor')[1].after(g)}
